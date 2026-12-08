@@ -21,9 +21,10 @@ window.TRILHAS_OPP = {
       {
         titulo: "Portal Transferegov",
         imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_10.png",
+        alt: "Página do Transferegov.br no portal gov.br, com a fileira de cards de acesso. O card \"Transferegov.br\" é o primeiro à esquerda.",
         agir: {
           texto: "No portal Transferegov.br, clique no card <strong>\"Transferegov.br\"</strong> para entrar no ambiente operacional.",
-          area: { top: 42, left: 13, width: 24, height: 18, dica: "Clique no card: Transferegov.br" }
+          area: { top: 56.9, left: 8.8, width: 13.8, height: 35.6, dica: "Clique no card: Transferegov.br" }
         }
       },
       {
