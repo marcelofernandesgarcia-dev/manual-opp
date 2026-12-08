@@ -146,9 +146,10 @@ window.TRILHAS_OPP = {
       {
         titulo: "Dados do Favorecido",
         imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_21.png",
+        alt: "Etapa 2, \"Preencha os dados da OPP\", com os campos Banco, Agência, Conta, Tipo de Conta, Documento e Nome do Titular. O botão \"Próximo\" fica no canto inferior direito.",
         observar: {
           texto: "<strong>1. Observe os dados bancários:</strong> Verifique se o Banco, Agência, Conta e CPF/CNPJ do credor estão corretos.",
-          area: { top: 51, left: 22, width: 56, height: 35, dica: "Campos preenchidos do Favorecido" }
+          area: { top: 51.6, left: 22.2, width: 56, height: 35.9, dica: "Campos preenchidos do Favorecido" }
         },
         agir: {
           texto: "<strong>2. Tudo conferido?</strong> Clique no botão azul <strong>\"Próximo\"</strong> para continuar.",
