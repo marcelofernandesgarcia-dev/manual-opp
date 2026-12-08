@@ -454,14 +454,12 @@ window.TRILHAS_OPP = {
       {
         titulo: "Identificar a Recusa no Banco",
         imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_09.png",
+        alt: "Lâmina \"Passo a passo\" com as 4 etapas da OPP no Transferegov e o aviso sobre a autorização no banco até as 20h.",
         observar: {
           texto: "<strong>1. Erro Crítico (Slide 09):</strong> Se o Ordenador não autorizar no banco até as 20h, o status vira <em>\"Recusada Banco // Motivo: expirada por tempo\"</em>.",
-          area: { top: 42, left: 12, width: 76, height: 18, dica: "Aviso oficial: Expirada por tempo no Banco" }
+          area: { top: 63.3, left: 3, width: 93, height: 21.3, dica: "Aviso oficial: Expirada por tempo no Banco" }
         },
-        agir: {
-          texto: "<strong>2. O que fazer?</strong> O dinheiro continua seguro na conta. Clique em <strong>\"Avançar\"</strong> para ver como resolver.",
-          area: { top: 74, left: 70, width: 14, height: 7, dica: "Clique: Como Resolver" }
-        }
+        continuar: { texto: "<strong>2. O que fazer?</strong> Clique em <strong>\"Continuar\"</strong> para ver como resolver." }
       },
       {
         titulo: "Localizar Ordem com Erro",
