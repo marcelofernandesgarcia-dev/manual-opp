@@ -220,14 +220,12 @@ window.TRILHAS_OPP = {
       {
         titulo: "Conferir Cedente e Vencimento",
         imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_29.png",
+        alt: "Etapa 3, \"Validar dados e concluir\", com código de barras, favorecido e, no fim, data de vencimento e valores. A tela continua na lâmina seguinte.",
         observar: {
           texto: "<strong>1. Dados do Banco:</strong> Confira o Favorecido, a data de Vencimento e o Valor automático do boleto.",
-          area: { top: 46, left: 14, width: 68, height: 24, dica: "Conferência de Cedente e Valor" }
+          area: { top: 80, left: 22.5, width: 52, height: 12.6, dica: "Vencimento e Valor do boleto" }
         },
-        agir: {
-          texto: "<strong>2. Confirmar:</strong> Se as informações estiverem corretas, clique em <strong>\"Próximo\"</strong>.",
-          area: { top: 78.5, left: 73.8, width: 7.4, height: 4.8, dica: "Clique: Próximo" }
-        }
+        continuar: { texto: "<strong>2. Continue:</strong> se as informações estiverem corretas, clique em <strong>\"Continuar\"</strong>." }
       },
       {
         titulo: "Regra de Vencimento e Juros",
