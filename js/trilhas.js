@@ -9,7 +9,7 @@
  *   continuar - avanço por botão fora da imagem, quando a lâmina não tem
  *               botão a clicar.
  * O texto "Passo N de M" é calculado pelo motor (js/app.js).
- * Conferência automática: node --test tests/
+ * Conferência automática: node --test (na raiz do projeto)
  * ==========================================================================
  */
 
