@@ -84,11 +84,11 @@
 
       <div class="row g-3" role="tablist" aria-label="Opções de intenção de pagamento">
         <!-- Intenção 1: Primeiro Acesso (Agora o primeiro card) -->
-        <div class="col-md-3">
-          <div class="triage-card active" data-intention="acesso" role="tab" tabindex="0" aria-selected="true" aria-controls="panel-acesso">
+        <div class="col-md-3" role="presentation">
+          <div class="triage-card active" id="tab-acesso" data-intention="acesso" role="tab" tabindex="0" aria-selected="true" aria-controls="panel-acesso" aria-labelledby="tab-acesso-titulo">
             <div>
               <div class="triage-icon text-secondary"><i class="bi bi-key-fill"></i></div>
-              <h3 class="h5 fw-bold text-secondary mb-2">Primeiro Acesso</h3>
+              <h3 class="h5 fw-bold text-secondary mb-2" id="tab-acesso-titulo">Primeiro Acesso</h3>
               <p class="small text-muted mb-3">Como entrar no Gov.br Ouro, abrir o Módulo Gestão de Parcerias e achar a OPP.</p>
             </div>
             <div class="d-flex justify-content-between align-items-center pt-2 border-top">
@@ -99,11 +99,11 @@
         </div>
 
         <!-- Intenção 2: Criar Pagamento -->
-        <div class="col-md-3">
-          <div class="triage-card" data-intention="criar" role="tab" tabindex="0" aria-selected="false" aria-controls="panel-criar">
+        <div class="col-md-3" role="presentation">
+          <div class="triage-card" id="tab-criar" data-intention="criar" role="tab" tabindex="-1" aria-selected="false" aria-controls="panel-criar" aria-labelledby="tab-criar-titulo">
             <div>
               <div class="triage-icon text-primary"><i class="bi bi-file-earmark-plus-fill"></i></div>
-              <h3 class="h5 fw-bold text-primary mb-2">Criar Pagamento</h3>
+              <h3 class="h5 fw-bold text-primary mb-2" id="tab-criar-titulo">Criar Pagamento</h3>
               <p class="small text-muted mb-3">Emitir por Pix Agência/Conta ou Boleto com anexo de Nota Fiscal.</p>
             </div>
             <div class="d-flex justify-content-between align-items-center pt-2 border-top">
@@ -114,11 +114,11 @@
         </div>
 
         <!-- Intenção 3: Autorizar no Sistema -->
-        <div class="col-md-3">
-          <div class="triage-card" data-intention="autorizar" role="tab" tabindex="0" aria-selected="false" aria-controls="panel-autorizar">
+        <div class="col-md-3" role="presentation">
+          <div class="triage-card" id="tab-autorizar" data-intention="autorizar" role="tab" tabindex="-1" aria-selected="false" aria-controls="panel-autorizar" aria-labelledby="tab-autorizar-titulo">
             <div>
               <div class="triage-icon text-success"><i class="bi bi-check2-circle"></i></div>
-              <h3 class="h5 fw-bold text-success mb-2">Autorizar Pagamento</h3>
+              <h3 class="h5 fw-bold text-success mb-2" id="tab-autorizar-titulo">Autorizar Pagamento</h3>
               <p class="small text-muted mb-3">Aprovações do Gestor Financeiro, Ordenador e obtenção do Código do Lote.</p>
             </div>
             <div class="d-flex justify-content-between align-items-center pt-2 border-top">
@@ -129,11 +129,11 @@
         </div>
 
         <!-- Intenção 4: Resolver Erros ou Excluir -->
-        <div class="col-md-3">
-          <div class="triage-card" data-intention="resolver" role="tab" tabindex="0" aria-selected="false" aria-controls="panel-resolver">
+        <div class="col-md-3" role="presentation">
+          <div class="triage-card" id="tab-resolver" data-intention="resolver" role="tab" tabindex="-1" aria-selected="false" aria-controls="panel-resolver" aria-labelledby="tab-resolver-titulo">
             <div>
               <div class="triage-icon text-danger"><i class="bi bi-tools"></i></div>
-              <h3 class="h5 fw-bold text-danger mb-2">Resolver Erros</h3>
+              <h3 class="h5 fw-bold text-danger mb-2" id="tab-resolver-titulo">Resolver Erros</h3>
               <p class="small text-muted mb-3">Tratar ordem recusada por tempo após as 20h ou excluir OPP com dados errados.</p>
             </div>
             <div class="d-flex justify-content-between align-items-center pt-2 border-top">
@@ -173,7 +173,7 @@
     <div id="intentionContentArea">
 
       <!-- PAINEL 1: INTENÇÃO PRIMEIRO ACESSO & LOGIN (Ativo por padrão) -->
-      <div id="panel-acesso" class="intention-panel">
+      <div id="panel-acesso" role="tabpanel" aria-labelledby="tab-acesso" tabindex="0" class="intention-panel">
         <div class="card content-card mb-4">
           <div class="card-header bg-white py-3 border-bottom d-flex align-items-center justify-content-between">
             <h4 class="h6 fw-bold text-secondary mb-0"><i class="bi bi-key-fill me-2"></i>Tarefas para: Primeiro Acesso e Navegação</h4>
@@ -212,7 +212,7 @@
       </div>
 
       <!-- PAINEL 2: INTENÇÃO CRIAR PAGAMENTO -->
-      <div id="panel-criar" class="intention-panel d-none">
+      <div id="panel-criar" role="tabpanel" aria-labelledby="tab-criar" tabindex="0" class="intention-panel d-none">
         <div class="card content-card mb-4">
           <div class="card-header bg-white py-3 border-bottom d-flex align-items-center justify-content-between">
             <h4 class="h6 fw-bold text-primary mb-0"><i class="bi bi-file-earmark-plus me-2"></i>Tarefas para: Criar Ordem de Pagamento</h4>
@@ -264,7 +264,7 @@
       </div>
 
       <!-- PAINEL 2: INTENÇÃO AUTORIZAR PAGAMENTO -->
-      <div id="panel-autorizar" class="intention-panel d-none">
+      <div id="panel-autorizar" role="tabpanel" aria-labelledby="tab-autorizar" tabindex="0" class="intention-panel d-none">
         <div class="card content-card mb-4">
           <div class="card-header bg-white py-3 border-bottom d-flex align-items-center justify-content-between">
             <h4 class="h6 fw-bold text-success mb-0"><i class="bi bi-check2-circle me-2"></i>Tarefas para: Autorizar Pagamento</h4>
@@ -314,7 +314,7 @@
       </div>
 
       <!-- PAINEL 3: INTENÇÃO RESOLVER ERROS OU EXCLUIR -->
-      <div id="panel-resolver" class="intention-panel d-none">
+      <div id="panel-resolver" role="tabpanel" aria-labelledby="tab-resolver" tabindex="0" class="intention-panel d-none">
         <div class="card content-card mb-4">
           <div class="card-header bg-white py-3 border-bottom d-flex align-items-center justify-content-between">
             <h4 class="h6 fw-bold text-danger mb-0"><i class="bi bi-tools me-2"></i>Tarefas para: Resolver Erros ou Excluir</h4>

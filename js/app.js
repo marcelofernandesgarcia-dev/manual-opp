@@ -24,33 +24,62 @@ document.addEventListener('DOMContentLoaded', () => {
  * --------------------------------------------------------------------------
  */
 function initTriageSystem() {
-  const triageCards = document.querySelectorAll('.triage-card');
+  const triageCards = Array.from(document.querySelectorAll('.triage-card'));
   if (!triageCards.length) return;
 
   const intentionPanels = document.querySelectorAll('.intention-panel');
 
-  triageCards.forEach((card) => {
-    card.addEventListener('click', () => {
-      const targetIntention = card.getAttribute('data-intention');
+  // Abas no padrão WAI-ARIA: Tab entra na aba ativa; setas, Home e End
+  // trocam de aba; Enter ou Espaço ativam a aba com foco.
+  function ativarCard(card, rolar = true) {
+    const targetIntention = card.getAttribute('data-intention');
 
-      triageCards.forEach((c) => {
-        c.classList.remove('active');
-        c.setAttribute('aria-selected', 'false');
-      });
-      card.classList.add('active');
-      card.setAttribute('aria-selected', 'true');
+    triageCards.forEach((c) => {
+      const ativo = c === card;
+      c.classList.toggle('active', ativo);
+      c.setAttribute('aria-selected', ativo ? 'true' : 'false');
+      c.setAttribute('tabindex', ativo ? '0' : '-1');
+    });
 
-      intentionPanels.forEach((panel) => {
-        if (panel.id === `panel-${targetIntention}`) {
-          panel.classList.remove('d-none');
-        } else {
-          panel.classList.add('d-none');
-        }
-      });
+    intentionPanels.forEach((panel) => {
+      panel.classList.toggle('d-none', panel.id !== `panel-${targetIntention}`);
+    });
 
-      const targetContainer = document.getElementById('intentionContentArea');
-      if (targetContainer) {
-        targetContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    // Troca de aba limpa a busca, para a lista mostrar o painel escolhido.
+    const searchInput = document.getElementById('searchTasksInput');
+    if (searchInput && searchInput.value) {
+      searchInput.value = '';
+      searchInput.dispatchEvent(new Event('input'));
+    }
+
+    const targetContainer = document.getElementById('intentionContentArea');
+    if (rolar && targetContainer) {
+      targetContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+
+  triageCards.forEach((card, i) => {
+    card.addEventListener('click', () => ativarCard(card));
+
+    card.addEventListener('keydown', (event) => {
+      let destino = null;
+      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+        destino = triageCards[(i + 1) % triageCards.length];
+      } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+        destino = triageCards[(i - 1 + triageCards.length) % triageCards.length];
+      } else if (event.key === 'Home') {
+        destino = triageCards[0];
+      } else if (event.key === 'End') {
+        destino = triageCards[triageCards.length - 1];
+      } else if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        ativarCard(card);
+        return;
+      }
+      if (destino) {
+        event.preventDefault();
+        ativarCard(destino, false);
+        destino.focus();
       }
     });
   });
