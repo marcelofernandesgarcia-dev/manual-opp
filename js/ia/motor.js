@@ -28,6 +28,7 @@
     maximoFrasesResposta: 2,
     bonusCategoria: 1.3,
     bonusOrigem: 1.2,
+    bonusTela: 1.1,             // desempate: trecho que abre uma tela do simulador
   };
 
   const PALAVRAS_VAZIAS = new Set(('a o as os um uma uns umas de da do das dos e em no na nos nas por para pra ' +
@@ -155,6 +156,9 @@
       if (pontuacao > 0 && opcoes.tipoOrigem && d.trecho.telas.some((t) => t.tipo === opcoes.tipoOrigem)) {
         pontuacao *= PARAMETROS.bonusOrigem;
       }
+      if (pontuacao > 0 && d.trecho.telas.length) {
+        pontuacao *= PARAMETROS.bonusTela;
+      }
       // Cobertura: termos da pergunta (ou um sinônimo deles) presentes no trecho.
       const encontrados = relevantes.filter((r) => d.freq.has(r) || sinonimosPresentes(r, originais, d.freq));
       const cobertura = relevantes.length ? encontrados.length / relevantes.length : 0;
@@ -254,6 +258,12 @@
       if (prox) {
         return { tipo: 'resposta', texto: prox.texto, confianca: 'alta', trecho: contexto.ultimoTrecho,
           fonte: { ...fonteDoTrecho(contexto.ultimoTrecho), link: prox.link } };
+      }
+      // Sem tela no simulador: o manual é sequencial, então segue para a lâmina seguinte.
+      const seguinte = base.trechos.find((t) => t.lamina > contexto.ultimoTrecho.lamina);
+      if (seguinte) {
+        return { tipo: 'resposta', confianca: 'media', trecho: seguinte, fonte: fonteDoTrecho(seguinte),
+          texto: `Na sequência do manual (${seguinte.secao}): ${frases(seguinte.texto).filter((f) => f.split(' ').length >= 5).slice(0, 2).join(' ')}` };
       }
     }
 
