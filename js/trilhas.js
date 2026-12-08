@@ -462,16 +462,10 @@ window.TRILHAS_OPP = {
         continuar: { texto: "<strong>2. O que fazer?</strong> Clique em <strong>\"Continuar\"</strong> para ver como resolver." }
       },
       {
-        titulo: "Localizar Ordem com Erro",
-        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_37.png",
-        observar: {
-          texto: "<strong>1. Identificar na Lista:</strong> Uma ordem com erro de dados só pode ser excluída enquanto estiver na situação <em>\"INCLUÍDA\"</em>.",
-          area: { top: 28, left: 2, width: 85, height: 7, dica: "Ordem com situação: [INCLUÍDA]" }
-        },
-        agir: {
-          texto: "<strong>2. Acessar Detalhes:</strong> Clique no ícone de lápis da coluna \"Ações\" para abrir a ordem.",
-          area: { top: 30.2, left: 89.5, width: 2, height: 3.2, dica: "Clique: Ações" }
-        }
+        titulo: "Refazer a OPP",
+        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_47.png",
+        alt: "Lâmina amarela de atenção sobre a autorização final no banco até as 20h e a necessidade de refazer a OPP.",
+        continuar: { texto: "A OPP não autorizada a tempo é rejeitada e precisa ser <strong>refeita</strong>, desde a inclusão até a autorização pelo Ordenador. Clique em <strong>\"Continuar\"</strong>." }
       },
       {
         titulo: "Excluir a Ordem",
