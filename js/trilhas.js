@@ -110,6 +110,15 @@ window.TRILHAS_OPP = {
           texto: "<strong>2. Buscar:</strong> Clique no botão azul <strong>\"Pesquisar\"</strong> para abrir a parceria.",
           area: { top: 77.2, left: 87.4, width: 7.4, height: 8.5, dica: "Clique: Pesquisar" }
         }
+      },
+      {
+        titulo: "Abrir a Parceria",
+        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_18.png",
+        alt: "Resultado da pesquisa de parcerias. O ícone de olho fica na coluna \"Ações\", no canto direito.",
+        agir: {
+          texto: "No resultado da pesquisa, clique no ícone de <strong>olho</strong> na coluna <strong>\"Ações\"</strong>.",
+          area: { top: 49.4, left: 91.2, width: 3, height: 7.5, dica: "Clique: ícone de olho" }
+        }
       }
     ]
   },
