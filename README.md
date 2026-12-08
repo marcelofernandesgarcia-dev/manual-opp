@@ -51,7 +51,7 @@ Conforme documentado no manual oficial da DTPAR e no [Portal Transferegov.br](ht
 1. **Gov.br Nível OURO:** Obrigatório para todos os perfis realizarem operações financeiras.
 2. **Segregação de Funções:** Um mesmo usuário **não pode** atuar simultaneamente como Gestor Financeiro (GF) e Ordenador de Despesas (OD) da mesma parceria.
 3. **Janela Operacional no Transferegov.br:** Das **07h00 às 19h30** (segunda a sexta, horário de Brasília).
-4. **Janela Bancária:** O Ordenador de Despesas deve efetivar a autorização no Gerenciador Financeiro / App do Banco até as **20h00** do mesmo dia.
+4. **Janela Bancária:** O Ordenador de Despesas deve efetivar a autorização no Gerenciador Financeiro / App do Banco até as **20h00** do mesmo dia. Depois desse horário, o banco recusa a ordem por tempo e uma nova OPP só pode ser emitida no **dia útil seguinte**.
 5. **Abertura de Poupança (Banco do Brasil):** É indispensável certificar junto à agência do BB que a conta poupança anexa à conta vinculada foi aberta para que haja regularização sistêmica.
 
 ---
