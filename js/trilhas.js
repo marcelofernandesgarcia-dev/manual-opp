@@ -159,14 +159,12 @@ window.TRILHAS_OPP = {
       {
         titulo: "Valor e Meta da Parceria",
         imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_22.png",
+        alt: "Etapa 3, \"Validar dados e concluir\", com os dados do favorecido e os campos Valor, Mensagem Pix e Descrição da Operação. A tela continua na lâmina seguinte.",
         observar: {
           texto: "<strong>1. Dados Financeiros:</strong> Confira o Valor em Reais (R$) e a descrição correlacionada à Meta da Parceria.",
-          area: { top: 61, left: 22, width: 56, height: 25, dica: "Campos de Valor (R$) e Meta" }
+          area: { top: 49.4, left: 21.6, width: 70.9, height: 40.4, dica: "Favorecido, Valor e Descrição" }
         },
-        agir: {
-          texto: "<strong>2. Avançar:</strong> Clique no botão azul <strong>\"Próximo\"</strong> para anexar a Nota Fiscal.",
-          area: { top: 87.4, left: 71.5, width: 6.2, height: 4.5, dica: "Clique em: Próximo" }
-        }
+        continuar: { texto: "<strong>2. Continue:</strong> esta tela segue na próxima, onde fica o anexo da Nota Fiscal. Clique em <strong>\"Continuar\"</strong>." }
       },
       {
         titulo: "Anexar Documento e Salvar",
