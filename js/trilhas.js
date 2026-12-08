@@ -273,6 +273,198 @@ window.TRILHAS_OPP = {
       }
     ]
   },
+  autorizar: {
+    titulo: "Autorizar Pagamento: Gestor Financeiro e Ordenador de Despesas",
+    proxima: "erros",
+    passos: [
+      {
+        titulo: "GF: Abrir o menu",
+        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_34.png",
+        alt: "Três recortes do menu do Transferegov. No primeiro, à esquerda, o ícone de três barras.",
+        agir: {
+          texto: "Entre com o perfil de <strong>Gestor Financeiro</strong> (conta gov.br nível Ouro). No canto superior esquerdo, clique no ícone de <strong>três barras (☰)</strong>.",
+          area: { top: 39.8, left: 10.2, width: 4.4, height: 7.1, dica: "Clique: ☰ Menu" }
+        }
+      },
+      {
+        titulo: "GF: Gestão Financeira",
+        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_34.png",
+        alt: "Menu aberto do Transferegov. No recorte do meio, a opção \"Gestão Financeira\".",
+        agir: {
+          texto: "No menu, clique em <strong>\"Gestão Financeira\"</strong>.",
+          area: { top: 65.4, left: 35.2, width: 23.6, height: 8.2, dica: "Clique: Gestão Financeira" }
+        }
+      },
+      {
+        titulo: "GF: Autorizar OPP GF",
+        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_34.png",
+        alt: "Submenu \"Gestão Financeira\". No recorte da direita, a opção \"Autorizar OPP GF\" é a última da lista.",
+        agir: {
+          texto: "Na lista, clique em <strong>\"Autorizar OPP GF\"</strong>.",
+          area: { top: 82.8, left: 66.8, width: 22.8, height: 6.9, dica: "Clique: Autorizar OPP GF" }
+        }
+      },
+      {
+        titulo: "GF: Pesquisar Parceria",
+        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_35.png",
+        alt: "Tela \"Lista de Parcerias\" com o campo \"Código da Parceria\" no alto, à esquerda, e o botão azul \"Pesquisar\" no canto inferior direito.",
+        observar: {
+          texto: "<strong>1. Código da Parceria:</strong> informe o código da parceria no campo de pesquisa.",
+          area: { top: 31.3, left: 0.8, width: 30.2, height: 6.8, dica: "Campo Código da Parceria" }
+        },
+        agir: {
+          texto: "<strong>2. Buscar:</strong> clique no botão azul <strong>\"Pesquisar\"</strong>.",
+          area: { top: 77.2, left: 87.4, width: 7.4, height: 8.5, dica: "Clique: Pesquisar" }
+        }
+      },
+      {
+        titulo: "GF: Abrir a Parceria",
+        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_36.png",
+        alt: "Resultado da pesquisa de parcerias. O ícone de olho fica na coluna \"Ações\", no canto direito.",
+        agir: {
+          texto: "No resultado da pesquisa, clique no ícone de <strong>olho</strong> na coluna <strong>\"Ações\"</strong>.",
+          area: { top: 49.4, left: 90.8, width: 3.4, height: 7.5, dica: "Clique: ícone de olho" }
+        }
+      },
+      {
+        titulo: "GF: Selecionar a OPP",
+        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_37.png",
+        alt: "Lista de OPPs da parceria. A primeira linha, selecionada, está na situação \"Incluída\". O botão \"Avançar\" fica no canto inferior direito.",
+        observar: {
+          texto: "<strong>1. Localizar Ordem:</strong> Como Gestor Financeiro (GF), localize a ordem com status <em>\"Incluída\"</em> na listagem.",
+          area: { top: 26.7, left: 1.6, width: 86.4, height: 8.2, dica: "Ordem listada com status [Incluída]" }
+        },
+        agir: {
+          texto: "<strong>2. Selecionar:</strong> Marque a caixa de seleção e clique em <strong>\"✔ Avançar\"</strong>. Pode ser autorizada mais de uma OPP por vez.",
+          area: { top: 76.1, left: 86.8, width: 7.4, height: 7.5, dica: "Clique: ✔ Avançar (GF)" }
+        }
+      },
+      {
+        titulo: "GF: Autorizar a OPP",
+        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_38.png",
+        alt: "Tela de autorização do Gestor Financeiro, com a tabela da OPP, o campo \"Motivação\" e os botões \"Rejeitar\" e \"Autorizar\" no canto inferior direito.",
+        observar: {
+          texto: "<strong>1. Confira:</strong> veja se os dados da operação estão corretos. Se necessário, escreva a justificativa no campo <strong>Motivação</strong>.",
+          area: { top: 35.9, left: 1, width: 93.4, height: 44.1, dica: "Dados da OPP e Motivação" }
+        },
+        agir: {
+          texto: "<strong>2. Autorizar:</strong> clique em <strong>\"✔ Autorizar\"</strong>. Se a OPP for rejeitada, uma nova operação deverá ser incluída para seguir com o pagamento.",
+          area: { top: 87.8, left: 87.6, width: 7.1, height: 4.3, dica: "Clique: ✔ Autorizar" }
+        }
+      },
+      {
+        titulo: "GF: Autorização registrada",
+        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_39.png",
+        alt: "Mensagem verde \"Autorização GF-OPP efetuada com sucesso\".",
+        observar: {
+          texto: "<strong>1. Sucesso:</strong> o sistema confirma a autorização do Gestor Financeiro.",
+          area: { top: 41.1, left: 29, width: 49, height: 11.9, dica: "Autorização GF registrada" }
+        },
+        continuar: { texto: "<strong>2. Próxima etapa:</strong> falta a autorização do <strong>Ordenador de Despesas</strong>. Clique em <strong>\"Continuar\"</strong>." }
+      },
+      {
+        titulo: "OD: Regras do perfil",
+        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_40.png",
+        alt: "Lâmina de texto \"Autorização Ordenador de Despesas - OPP\", com as regras do perfil do Ordenador.",
+        continuar: { texto: "Agora entra o <strong>Ordenador de Despesas (OD)</strong>, com conta gov.br nível Ouro. O OD deve ser representante legal da conta, com plenos poderes junto ao banco, e estar vinculado a essa conta pelo Cadastrador. O mesmo usuário não pode ser Gestor Financeiro e Ordenador de Despesas. Clique em <strong>\"Continuar\"</strong>." }
+      },
+      {
+        titulo: "OD: Abrir o menu",
+        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_41.png",
+        alt: "Três recortes do menu do Transferegov. No primeiro, à esquerda, o ícone de três barras.",
+        agir: {
+          texto: "Entre com o perfil de <strong>Ordenador de Despesas</strong>. No canto superior esquerdo, clique no ícone de <strong>três barras (☰)</strong>.",
+          area: { top: 39.8, left: 10.2, width: 4.4, height: 7.1, dica: "Clique: ☰ Menu" }
+        }
+      },
+      {
+        titulo: "OD: Gestão Financeira",
+        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_41.png",
+        alt: "Menu aberto do Transferegov. No recorte do meio, a opção \"Gestão Financeira\".",
+        agir: {
+          texto: "No menu, clique em <strong>\"Gestão Financeira\"</strong>.",
+          area: { top: 65.4, left: 35.2, width: 23.6, height: 8.2, dica: "Clique: Gestão Financeira" }
+        }
+      },
+      {
+        titulo: "OD: Autorizar OPP OD",
+        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_41.png",
+        alt: "Submenu \"Gestão Financeira\". No recorte da direita, a opção \"Autorizar OPP OD\" é a última da lista.",
+        agir: {
+          texto: "Na lista, clique em <strong>\"Autorizar OPP OD\"</strong>.",
+          area: { top: 78.2, left: 66.8, width: 17.6, height: 6.8, dica: "Clique: Autorizar OPP OD" }
+        }
+      },
+      {
+        titulo: "OD: Pesquisar Parceria",
+        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_42.png",
+        alt: "Tela \"Lista de Parcerias\" com o campo \"Código da Parceria\" no alto, à esquerda, e o botão azul \"Pesquisar\" no canto inferior direito.",
+        observar: {
+          texto: "<strong>1. Código da Parceria:</strong> informe o código da parceria no campo de pesquisa.",
+          area: { top: 31.3, left: 0.8, width: 30.2, height: 6.8, dica: "Campo Código da Parceria" }
+        },
+        agir: {
+          texto: "<strong>2. Buscar:</strong> clique no botão azul <strong>\"Pesquisar\"</strong>.",
+          area: { top: 77.2, left: 87.4, width: 7.4, height: 8.5, dica: "Clique: Pesquisar" }
+        }
+      },
+      {
+        titulo: "OD: Abrir a Parceria",
+        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_43.png",
+        alt: "Resultado da pesquisa de parcerias. O ícone de olho fica na coluna \"Ações\", no canto direito.",
+        agir: {
+          texto: "No resultado da pesquisa, clique no ícone de <strong>olho</strong> na coluna <strong>\"Ações\"</strong>.",
+          area: { top: 49.4, left: 90.8, width: 3.4, height: 7.5, dica: "Clique: ícone de olho" }
+        }
+      },
+      {
+        titulo: "OD: Selecionar a OPP",
+        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_44.png",
+        alt: "Lista de OPPs da parceria. A primeira linha, selecionada, está na situação \"Autorizada GF\". O botão \"Avançar\" fica no canto inferior direito.",
+        observar: {
+          texto: "<strong>1. Localizar Ordem:</strong> localize a ordem na situação <em>\"Autorizada GF\"</em>.",
+          area: { top: 28.4, left: 1.4, width: 85.1, height: 8.7, dica: "Ordem com status [Autorizada GF]" }
+        },
+        agir: {
+          texto: "<strong>2. Selecionar:</strong> marque a caixa de seleção e clique em <strong>\"✔ Avançar\"</strong>. Pode ser autorizada mais de uma OPP por vez.",
+          area: { top: 77.9, left: 86.4, width: 7.4, height: 7.5, dica: "Clique: ✔ Avançar (OD)" }
+        }
+      },
+      {
+        titulo: "OD: Autorizar a OPP",
+        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_45.png",
+        alt: "Tela de autorização do Ordenador, com a tabela da OPP, o campo \"Motivação\" e os botões \"Rejeitar\" e \"Autorizar\" no canto inferior direito.",
+        observar: {
+          texto: "<strong>1. Confira:</strong> veja se os dados da operação estão corretos. Se necessário, escreva a justificativa no campo <strong>Motivação</strong>.",
+          area: { top: 35.9, left: 1, width: 93.4, height: 44.1, dica: "Dados da OPP e Motivação" }
+        },
+        agir: {
+          texto: "<strong>2. Autorizar:</strong> clique em <strong>\"✔ Autorizar\"</strong>. Se a OPP for rejeitada, uma nova operação deverá ser incluída para seguir com o pagamento.",
+          area: { top: 87.8, left: 87.6, width: 7.1, height: 4.3, dica: "Clique: ✔ Autorizar" }
+        }
+      },
+      {
+        titulo: "OD: Obter Código do Lote",
+        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_46.png",
+        alt: "Janela \"Autorização Registrada\" com o Código do Lote em destaque e o botão \"Fechar\" abaixo, à direita.",
+        observar: {
+          texto: "<strong>1. Código do Lote Gerado:</strong> O Transferegov gerou o Lote <strong>202500000539_4</strong>. Guarde esse número para o banco.",
+          area: { top: 52.6, left: 34.4, width: 32.2, height: 7.8, dica: "Código do Lote: 202500000539_4" }
+        },
+        agir: {
+          texto: "<strong>2. Concluir:</strong> Copie o código abaixo e clique em <strong>\"✕ Fechar\"</strong>.",
+          area: { top: 61.5, left: 60.5, width: 5.8, height: 3.5, dica: "Clique: ✕ Fechar" }
+        },
+        codigoLote: "202500000539_4"
+      },
+      {
+        titulo: "Autorizar no banco até as 20h",
+        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_47.png",
+        alt: "Lâmina amarela de atenção sobre a autorização final no banco até as 20h.",
+        continuar: { texto: "Os passos no Transferegov.br terminam aqui. O <strong>Ordenador de Despesas</strong> precisa concluir a operação no <strong>banco</strong> (internet banking ou aplicativo) <strong>até as 20h</strong> do mesmo dia. Se não autorizar a tempo, a OPP será rejeitada e terá de ser refeita, desde a inclusão até a autorização pelo Ordenador. Clique em <strong>\"Continuar\"</strong> para concluir." }
+      }
+    ]
+  },
   erros: {
     titulo: "Tratamento de Erros: Ordem Recusada por Tempo & Exclusão",
     passos: [
