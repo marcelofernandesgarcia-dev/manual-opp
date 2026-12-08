@@ -72,11 +72,30 @@ window.TRILHAS_OPP = {
         }
       },
       {
-        titulo: "Menu Gestão Financeira > OPP",
+        titulo: "Abrir o menu",
         imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_16.png",
+        alt: "Três recortes do menu do Transferegov. No primeiro, à esquerda, o ícone de três barras fica ao lado do nome \"Transferegov.br\".",
         agir: {
-          texto: "Clique no menu superior esquerdo <strong>[☰ Três Barras]</strong> &gt; <strong>Gestão Financeira</strong> &gt; <strong>OPP</strong>.",
-          area: { top: 18, left: 2, width: 18, height: 9, dica: "Clique: Gestão Financeira > OPP" }
+          texto: "No canto superior esquerdo, clique no ícone de <strong>três barras (☰)</strong> para abrir o menu.",
+          area: { top: 39.8, left: 10.2, width: 4.4, height: 7.1, dica: "Clique: ☰ Menu" }
+        }
+      },
+      {
+        titulo: "Gestão Financeira",
+        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_16.png",
+        alt: "Menu aberto do Transferegov. No recorte do meio, a opção \"Gestão Financeira\" fica no fim da lista.",
+        agir: {
+          texto: "No menu, clique em <strong>\"Gestão Financeira\"</strong>.",
+          area: { top: 65.4, left: 35.2, width: 23.6, height: 8.2, dica: "Clique: Gestão Financeira" }
+        }
+      },
+      {
+        titulo: "Menu OPP",
+        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_16.png",
+        alt: "Submenu \"Gestão Financeira\". No recorte da direita, a opção \"OPP\" é a última da lista.",
+        agir: {
+          texto: "Na lista de Gestão Financeira, clique em <strong>\"OPP\"</strong>.",
+          area: { top: 58.7, left: 63.6, width: 23, height: 8.5, dica: "Clique: OPP" }
         }
       },
       {
