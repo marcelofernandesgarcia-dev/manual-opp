@@ -180,6 +180,16 @@ window.TRILHAS_OPP = {
         }
       },
       {
+        titulo: "Inclusão concluída",
+        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_24.png",
+        alt: "Mensagem verde de sucesso da inclusão da OPP, com o aviso sobre alteração da chave Pix.",
+        observar: {
+          texto: "<strong>1. Sucesso:</strong> o sistema confirma a inclusão da OPP.",
+          area: { top: 25.8, left: 1.5, width: 93, height: 6.8, dica: "Mensagem de sucesso" }
+        },
+        continuar: { texto: "<strong>2. Próxima etapa:</strong> a OPP agora precisa ser autorizada pelo <strong>Gestor Financeiro</strong> e pelo <strong>Ordenador de Despesas</strong> no Transferegov.br e, por fim, pelo Ordenador no banco. Atenção: se o favorecido alterar a chave Pix antes da última autorização do Ordenador no banco, a OPP será rejeitada e precisará ser refeita. Clique em <strong>\"Continuar\"</strong> para concluir." }
+      },
+      {
         titulo: "Seleção pelo Gestor Financeiro",
         imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_37.png",
         observar: {
