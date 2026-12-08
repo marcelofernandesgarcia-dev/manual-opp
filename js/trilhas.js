@@ -124,6 +124,7 @@ window.TRILHAS_OPP = {
   },
   pix: {
     titulo: "Criar Ordem de Pagamento (Pix Agência e Conta)",
+    proxima: "autorizar",
     passos: [
       {
         titulo: "Iniciar Pagamento",
@@ -188,31 +189,6 @@ window.TRILHAS_OPP = {
           area: { top: 25.8, left: 1.5, width: 93, height: 6.8, dica: "Mensagem de sucesso" }
         },
         continuar: { texto: "<strong>2. Próxima etapa:</strong> a OPP agora precisa ser autorizada pelo <strong>Gestor Financeiro</strong> e pelo <strong>Ordenador de Despesas</strong> no Transferegov.br e, por fim, pelo Ordenador no banco. Atenção: se o favorecido alterar a chave Pix antes da última autorização do Ordenador no banco, a OPP será rejeitada e precisará ser refeita. Clique em <strong>\"Continuar\"</strong> para concluir." }
-      },
-      {
-        titulo: "Seleção pelo Gestor Financeiro",
-        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_37.png",
-        observar: {
-          texto: "<strong>1. Localizar Ordem:</strong> Como Gestor Financeiro (GF), localize a ordem com status <em>\"Incluída\"</em> na listagem.",
-          area: { top: 28, left: 2, width: 85, height: 7, dica: "Ordem listada com status [Incluída]" }
-        },
-        agir: {
-          texto: "<strong>2. Selecionar:</strong> Marque a caixa de seleção e clique em <strong>\"✔ Avançar\"</strong>.",
-          area: { top: 77.5, left: 86.8, width: 7, height: 4.8, dica: "Clique: ✔ Avançar (GF)" }
-        }
-      },
-      {
-        titulo: "Obter Código do Lote para o Banco",
-        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_46.png",
-        observar: {
-          texto: "<strong>1. Código do Lote Gerado:</strong> O Transferegov gerou o Lote <strong>202500000539_4</strong>. Guarde esse número para o banco.",
-          area: { top: 52, left: 34, width: 32, height: 8, dica: "Código do Lote: 202500000539_4" }
-        },
-        agir: {
-          texto: "<strong>2. Concluir:</strong> Copie o código abaixo e clique em <strong>\"✕ Fechar\"</strong> para finalizar no sistema.",
-          area: { top: 61.5, left: 60.5, width: 5.8, height: 3.5, dica: "Clique: ✕ Fechar" }
-        },
-        codigoLote: "202500000539_4"
       }
     ]
   },
