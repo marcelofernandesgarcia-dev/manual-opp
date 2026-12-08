@@ -440,19 +440,23 @@ function initSimulator() {
     }
 
     if (moverFoco && successOverlay) {
-      const alvo = (proxima && btnNextTrilha) ? btnNextTrilha : successOverlay.querySelector('a, button');
+      const alvo = (proxima && btnNextTrilha) ? btnNextTrilha : successOverlay.querySelector('a:not(.d-none), button:not(.d-none)');
       if (alvo) alvo.focus({ preventScroll: true });
     }
   }
 
-  // Endereço com ?tipo= desconhecido: avisa e devolve ao índice, sem simular.
+  // Endereço com ?tipo= desconhecido (ou dados das trilhas que não carregaram):
+  // avisa e devolve ao índice, sem simular.
   function showTrilhaInexistente() {
-    const titulo = 'Trilha não encontrada';
+    const dadosCarregados = Boolean(window.TRILHAS_OPP);
+    const titulo = dadosCarregados ? 'Trilha não encontrada' : 'Simulação indisponível';
     document.title = `${titulo} | Simulador Prático OPP`;
     if (pageTitle) pageTitle.textContent = titulo;
     if (stepBadge) stepBadge.textContent = titulo;
     if (instructionText) {
-      instructionText.innerHTML = 'O endereço indica uma trilha que não existe. Escolha uma trilha acima ou <a href="index.html">volte ao índice de tarefas</a>.';
+      instructionText.innerHTML = dadosCarregados
+        ? 'O endereço indica uma trilha que não existe. Escolha uma trilha acima ou <a href="index.html">volte ao índice de tarefas</a>.'
+        : 'Não foi possível carregar as telas da simulação. Verifique a conexão e recarregue a página, ou <a href="index.html">volte ao índice de tarefas</a>.';
     }
     if (screenImg) {
       screenImg.removeAttribute('src');
