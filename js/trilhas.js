@@ -470,9 +470,14 @@ window.TRILHAS_OPP = {
       {
         titulo: "Excluir a Ordem",
         imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_25.png",
+        alt: "Lista de OPPs com uma ordem na situação \"Incluída\". O ícone de lixeira fica na coluna \"Ações\", no canto direito.",
+        observar: {
+          texto: "<strong>1. Identifique:</strong> uma OPP com dados errados só pode ser excluída enquanto estiver na situação <em>\"Incluída\"</em>, antes da autorização do Gestor Financeiro.",
+          area: { top: 49.1, left: 2.5, width: 87.5, height: 6, dica: "Ordem com situação: [Incluída]" }
+        },
         agir: {
-          texto: "No rodapé da ordem incorreta, clique no botão <strong>\"Excluir\"</strong> para cancelar a operação e liberar a emissão de uma nova.",
-          area: { top: 78.5, left: 64.5, width: 8.2, height: 4.8, dica: "Clique: Excluir" }
+          texto: "<strong>2. Excluir:</strong> clique no ícone de <strong>lixeira</strong> na coluna <strong>\"Ações\"</strong> para excluir a OPP.",
+          area: { top: 48.7, left: 90.4, width: 3.4, height: 8.2, dica: "Clique: lixeira (Excluir)" }
         }
       }
     ]
