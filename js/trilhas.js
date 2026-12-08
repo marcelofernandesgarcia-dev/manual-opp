@@ -137,9 +137,10 @@ window.TRILHAS_OPP = {
       {
         titulo: "Escolher Modalidade",
         imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_20.png",
+        alt: "Etapa 1, \"Escolha o tipo de OPP\". Os botões de Pix aparecem em linha; \"Pix Agência e Conta\" é o terceiro.",
         agir: {
           texto: "Selecione a modalidade de pagamento: clique no botão <strong>\"Pix Agência e Conta\"</strong>.",
-          area: { top: 65.2, left: 51, width: 13.2, height: 7.8, dica: "Clique: Pix Agência e Conta" }
+          area: { top: 65.1, left: 49.8, width: 15.6, height: 9.2, dica: "Clique: Pix Agência e Conta" }
         }
       },
       {
