@@ -169,13 +169,14 @@ window.TRILHAS_OPP = {
       {
         titulo: "Anexar Documento e Salvar",
         imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_23.png",
+        alt: "Continuação da etapa 3: área \"Anexos\" com os campos de arquivo e descrição. O botão azul \"Salvar\" fica no canto inferior direito.",
         observar: {
           texto: "<strong>1. Comprovação Obrigatória:</strong> Veja a área onde o arquivo da Nota Fiscal Eletrônica foi anexado.",
-          area: { top: 34, left: 8, width: 79, height: 21, dica: "Área de Anexo do Documento Hábil" }
+          area: { top: 34.1, left: 8.2, width: 79, height: 20.6, dica: "Área de Anexo do Documento Hábil" }
         },
         agir: {
           texto: "<strong>2. Gravar:</strong> Clique no botão azul <strong>\"Salvar\"</strong> para registrar a ordem de pagamento.",
-          area: { top: 73.2, left: 79.2, width: 7.2, height: 5.2, dica: "Clique em: Salvar" }
+          area: { top: 70, left: 79, width: 8.2, height: 11, dica: "Clique em: Salvar" }
         }
       },
       {
