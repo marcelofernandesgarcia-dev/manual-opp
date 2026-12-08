@@ -39,9 +39,10 @@ window.TRILHAS_OPP = {
       {
         titulo: "Autenticação Gov.br Ouro",
         imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_12.png",
+        alt: "Tela inicial do módulo Gestão de Parcerias. O botão azul \"Entrar com gov.br\" fica no canto superior direito.",
         agir: {
           texto: "Clique no botão azul <strong>\"Entrar com gov.br\"</strong> (necessário possuir nível OURO).",
-          area: { top: 52, left: 41, width: 18, height: 8, dica: "Clique: Entrar com gov.br" }
+          area: { top: 27.7, left: 77.8, width: 16.2, height: 12.1, dica: "Clique: Entrar com gov.br" }
         }
       },
       {
