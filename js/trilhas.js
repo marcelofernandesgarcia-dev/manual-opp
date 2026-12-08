@@ -198,9 +198,10 @@ window.TRILHAS_OPP = {
       {
         titulo: "Selecionar Modalidade",
         imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_27.png",
+        alt: "Etapa 1, \"Escolha o tipo de OPP\". O botão \"Código de Barras\" fica em \"Outros Serviços Bancários\", abaixo dos botões de Pix.",
         agir: {
           texto: "Na tela de escolha de tipo, clique no botão <strong>\"Código de Barras\"</strong>.",
-          area: { top: 81.2, left: 21.2, width: 12.8, height: 7.8, dica: "Clique: Código de Barras" }
+          area: { top: 75.4, left: 19, width: 16, height: 16.4, dica: "Clique: Código de Barras" }
         }
       },
       {
