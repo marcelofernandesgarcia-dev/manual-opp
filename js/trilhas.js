@@ -101,13 +101,14 @@ window.TRILHAS_OPP = {
       {
         titulo: "Pesquisar Parceria",
         imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_17.png",
+        alt: "Tela \"Lista de Parcerias\" com o campo \"Código da Parceria\" no alto, à esquerda, e o botão azul \"Pesquisar\" no canto inferior direito.",
         observar: {
           texto: "<strong>1. Código da Parceria:</strong> Digite o número do convênio ou contrato de repasse no campo de pesquisa.",
-          area: { top: 48, left: 14, width: 32, height: 8, dica: "Campo Código da Parceria" }
+          area: { top: 31.3, left: 0.8, width: 30.2, height: 6.8, dica: "Campo Código da Parceria" }
         },
         agir: {
           texto: "<strong>2. Buscar:</strong> Clique no botão azul <strong>\"Pesquisar\"</strong> para abrir a parceria.",
-          area: { top: 48.5, left: 48, width: 8, height: 5, dica: "Clique: Pesquisar" }
+          area: { top: 77.2, left: 87.4, width: 7.4, height: 8.5, dica: "Clique: Pesquisar" }
         }
       }
     ]
