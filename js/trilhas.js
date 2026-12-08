@@ -207,13 +207,14 @@ window.TRILHAS_OPP = {
       {
         titulo: "Informar Código de Barras",
         imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_28.png",
+        alt: "Etapa 2, \"Preencha os dados da OPP\", com o campo \"Código de Barras\" e o botão azul \"Próximo\" à direita.",
         observar: {
           texto: "<strong>1. Linha Digitável:</strong> O operador insere os 47 dígitos numéricos do boleto bancário.",
-          area: { top: 63, left: 14.5, width: 34, height: 9, dica: "Linha digitável preenchida" }
+          area: { top: 62.6, left: 14.4, width: 34.2, height: 11, dica: "Linha digitável preenchida" }
         },
         agir: {
           texto: "<strong>2. Validar:</strong> Clique no botão azul <strong>\"Próximo\"</strong> para buscar os dados bancários.",
-          area: { top: 73.2, left: 73.8, width: 7.4, height: 4.8, dica: "Clique: Próximo" }
+          area: { top: 70, left: 73.6, width: 8.2, height: 11, dica: "Clique: Próximo" }
         }
       },
       {
