@@ -128,9 +128,10 @@ window.TRILHAS_OPP = {
       {
         titulo: "Iniciar Pagamento",
         imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_19.png",
+        alt: "Tela \"Ordem de Pagamento da Parceria - OPP\". O botão azul \"Incluir\" fica no canto direito.",
         agir: {
           texto: "Na lista de ordens da parceria, clique no botão azul <strong>\"Incluir\"</strong> no canto direito superior.",
-          area: { top: 46.5, left: 87.5, width: 5.5, height: 4.8, dica: "Clique em: Incluir" }
+          area: { top: 45.2, left: 87.2, width: 5.8, height: 7.5, dica: "Clique em: Incluir" }
         }
       },
       {
