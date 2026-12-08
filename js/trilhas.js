@@ -230,13 +230,14 @@ window.TRILHAS_OPP = {
       {
         titulo: "Regra de Vencimento e Juros",
         imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_30.png",
+        alt: "Caixa \"Aceite\" com a pergunta sobre pagamento por valor diferente do boleto e as opções \"Sim\" e \"Não\".",
         observar: {
           texto: "<strong>1. Regra Crítica:</strong> Caso pague em atraso, a instituição bancária pode cobrar encargos legais.",
-          area: { top: 45, left: 9.5, width: 42, height: 9, dica: "Regra de pagamento com acréscimo" }
+          area: { top: 45.3, left: 9.5, width: 41, height: 9.1, dica: "Regra de pagamento com acréscimo" }
         },
         agir: {
           texto: "<strong>2. Marcar Aceite:</strong> Selecione a opção <strong>\"Sim\"</strong> para permitir liquidação com acréscimo.",
-          area: { top: 50.2, left: 10.2, width: 5, height: 3.5, dica: "Marcar: Sim" }
+          area: { top: 49.8, left: 10.2, width: 4.9, height: 3.7, dica: "Marcar: Sim" }
         }
       },
       {
