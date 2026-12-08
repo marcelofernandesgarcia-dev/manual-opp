@@ -16,6 +16,7 @@
 window.TRILHAS_OPP = {
   login: {
     titulo: "Primeiro Acesso: Login Gov.br e Localizar Parceria",
+    proxima: "pix",
     passos: [
       {
         titulo: "Portal Transferegov",

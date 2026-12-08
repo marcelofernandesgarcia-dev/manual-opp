@@ -111,28 +111,36 @@ function initSimulator() {
   const btnPrevStep = document.getElementById('btnPrevStep');
   const pageTitle = document.getElementById('taskMainTitle');
   const copyLoteBtnContainer = document.getElementById('copyLoteContainer');
+  const btnContinue = document.getElementById('btnContinueStep');
+  const btnNextTrilha = document.getElementById('btnNextTrilha');
 
   let transitionTimer = null;
 
-  // Identifica a trilha pela URL (?tipo=pix, ?tipo=boleto, ?tipo=login, ?tipo=erros)
+  // Identifica a trilha pela URL (?tipo=login|pix|boleto|autorizar|erros)
+  // e, opcionalmente, o passo inicial (&passo=N, contado a partir de 1).
   const urlParams = new URLSearchParams(window.location.search);
   const currentFlowType = urlParams.get('tipo') || 'pix';
 
   // Atualiza as abas no topo da página de simulação (se existirem)
   const navPills = document.querySelectorAll('.sim-nav-pill');
   navPills.forEach(pill => {
-    if (pill.getAttribute('data-tipo') === currentFlowType) {
-      pill.classList.add('active');
+    const ativa = pill.getAttribute('data-tipo') === currentFlowType;
+    pill.classList.toggle('active', ativa);
+    if (ativa) {
+      pill.setAttribute('aria-current', 'page');
     } else {
-      pill.classList.remove('active');
+      pill.removeAttribute('aria-current');
     }
   });
 
   // Dados das trilhas: js/trilhas.js (window.TRILHAS_OPP)
   const trilhas = window.TRILHAS_OPP || {};
-  const trilhaAtual = trilhas[currentFlowType];
+  const trilhaAtual = Object.prototype.hasOwnProperty.call(trilhas, currentFlowType) ? trilhas[currentFlowType] : null;
   const simulationSteps = trilhaAtual ? trilhaAtual.passos : [];
-  if (trilhaAtual && pageTitle) pageTitle.textContent = trilhaAtual.titulo;
+  if (trilhaAtual) {
+    if (pageTitle) pageTitle.textContent = trilhaAtual.titulo;
+    document.title = `${trilhaAtual.titulo} | Simulador Prático OPP`;
+  }
 
   function aplicarArea(elemento, area) {
     elemento.style.top = `${area.top}%`;
@@ -143,14 +151,17 @@ function initSimulator() {
 
   let currentStepIndex = 0;
 
-  function renderStep(index) {
+  // moverFoco: usado quando a troca de passo vem de uma ação da pessoa
+  // (clique, teclado). O botão clicado deixa de existir; o foco vai para
+  // o próximo ponto de ação, para quem navega por teclado não voltar ao topo.
+  function renderStep(index, moverFoco = false) {
     if (transitionTimer) {
       clearTimeout(transitionTimer);
       transitionTimer = null;
     }
 
     if (index >= simulationSteps.length) {
-      showCompletion();
+      showCompletion(moverFoco);
       return;
     }
 
@@ -173,7 +184,7 @@ function initSimulator() {
     if (progressBar) {
       const progressPercent = Math.round(((index + 1) / simulationSteps.length) * 100);
       progressBar.style.width = `${progressPercent}%`;
-      progressBar.setAttribute('aria-valuenow', progressPercent);
+      progressBar.parentElement.setAttribute('aria-valuenow', progressPercent);
       progressBar.textContent = `${progressPercent}%`;
     }
 
@@ -191,10 +202,20 @@ function initSimulator() {
       }
     }
 
+    // Passo sem botão na lâmina: o avanço é pelo botão "Continuar", fora da imagem.
+    if (btnContinue) {
+      btnContinue.classList.toggle('d-none', Boolean(step.agir));
+    }
+
     if (step.observar) {
       renderTempo1(step);
     } else {
       renderTempo2(step);
+    }
+
+    if (moverFoco) {
+      const alvo = (!step.agir && btnContinue) ? btnContinue : simulatorViewport;
+      alvo.focus({ preventScroll: true });
     }
   }
 
@@ -237,6 +258,12 @@ function initSimulator() {
 
   function renderTempo2(step) {
     if (!hotspotsContainer) return;
+
+    if (!step.agir) {
+      renderContinuar(step);
+      return;
+    }
+
     hotspotsContainer.innerHTML = '';
 
     simulatorViewport.onclick = (e) => {
@@ -267,10 +294,26 @@ function initSimulator() {
     actionBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       currentStepIndex++;
-      renderStep(currentStepIndex);
+      renderStep(currentStepIndex, true);
     });
 
     hotspotsContainer.appendChild(actionBtn);
+  }
+
+  // Lâmina sem botão a clicar (texto, mensagem de sucesso, tela que continua
+  // na lâmina seguinte): mantém a área de conferência e avança por "Continuar".
+  function renderContinuar(step) {
+    if (!step.observar) {
+      hotspotsContainer.innerHTML = '';
+    }
+    simulatorViewport.onclick = null;
+
+    if (instructionText) {
+      instructionText.innerHTML = `
+        <span class="instruction-phase-indicator phase-act me-2"><i class="bi bi-arrow-right-circle"></i> Continuar</span>
+        ${step.continuar.texto}
+      `;
+    }
   }
 
   function setupCopyLoteButton(code) {
@@ -298,7 +341,26 @@ function initSimulator() {
     simulatorViewport.classList.add('wrong-click');
   }
 
-  function showCompletion() {
+  function showCompletion(moverFoco = false) {
+    if (btnContinue) {
+      btnContinue.classList.add('d-none');
+    }
+    simulatorViewport.onclick = null;
+
+    // Próxima trilha da sequência do processo (definida em js/trilhas.js)
+    const proximaChave = trilhaAtual && trilhaAtual.proxima;
+    const proxima = proximaChave && trilhas[proximaChave];
+    if (btnNextTrilha) {
+      if (proxima) {
+        btnNextTrilha.href = `opp_emissao.html?tipo=${encodeURIComponent(proximaChave)}`;
+        const rotulo = btnNextTrilha.querySelector('.rotulo-proxima-trilha');
+        if (rotulo) rotulo.textContent = `Próxima trilha: ${proxima.titulo}`;
+        btnNextTrilha.classList.remove('d-none');
+      } else {
+        btnNextTrilha.classList.add('d-none');
+      }
+    }
+
     if (successOverlay) {
       successOverlay.classList.remove('d-none');
     }
@@ -310,26 +372,61 @@ function initSimulator() {
     }
     if (progressBar) {
       progressBar.style.width = '100%';
-      progressBar.setAttribute('aria-valuenow', 100);
+      progressBar.parentElement.setAttribute('aria-valuenow', 100);
       progressBar.textContent = '100%';
     }
     if (hotspotsContainer) {
       hotspotsContainer.innerHTML = '';
     }
+
+    if (moverFoco && successOverlay) {
+      const alvo = (proxima && btnNextTrilha) ? btnNextTrilha : successOverlay.querySelector('a, button');
+      if (alvo) alvo.focus({ preventScroll: true });
+    }
+  }
+
+  // Endereço com ?tipo= desconhecido: avisa e devolve ao índice, sem simular.
+  function showTrilhaInexistente() {
+    const titulo = 'Trilha não encontrada';
+    document.title = `${titulo} | Simulador Prático OPP`;
+    if (pageTitle) pageTitle.textContent = titulo;
+    if (stepBadge) stepBadge.textContent = titulo;
+    if (instructionText) {
+      instructionText.innerHTML = 'O endereço indica uma trilha que não existe. Escolha uma trilha acima ou <a href="index.html">volte ao índice de tarefas</a>.';
+    }
+    if (screenImg) {
+      screenImg.removeAttribute('src');
+      screenImg.alt = '';
+      screenImg.hidden = true;
+    }
+    if (progressBar) progressBar.parentElement.classList.add('d-none');
+    if (btnPrevStep) btnPrevStep.disabled = true;
+    if (btnRestart) btnRestart.disabled = true;
+    if (btnContinue) btnContinue.classList.add('d-none');
+    if (copyLoteBtnContainer) copyLoteBtnContainer.classList.add('d-none');
+  }
+
+  if (btnContinue) {
+    btnContinue.addEventListener('click', () => {
+      if (currentStepIndex < simulationSteps.length) {
+        currentStepIndex++;
+        renderStep(currentStepIndex, true);
+      }
+    });
   }
 
   if (btnRestart) {
     btnRestart.addEventListener('click', () => {
       currentStepIndex = 0;
-      renderStep(currentStepIndex);
+      renderStep(currentStepIndex, true);
     });
   }
 
   if (btnPrevStep) {
     btnPrevStep.addEventListener('click', () => {
       if (currentStepIndex > 0) {
-        currentStepIndex--;
-        renderStep(currentStepIndex);
+        currentStepIndex = Math.min(currentStepIndex, simulationSteps.length) - 1;
+        renderStep(currentStepIndex, true);
       }
     });
   }
@@ -376,5 +473,15 @@ function initSimulator() {
     });
   }
 
-  renderStep(0);
+  if (!trilhaAtual) {
+    showTrilhaInexistente();
+    return;
+  }
+
+  // Abre direto num passo quando o endereço traz &passo=N (1 a N).
+  const passoInicial = parseInt(urlParams.get('passo'), 10);
+  if (passoInicial >= 1 && passoInicial <= simulationSteps.length) {
+    currentStepIndex = passoInicial - 1;
+  }
+  renderStep(currentStepIndex);
 }
