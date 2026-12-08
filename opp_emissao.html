@@ -72,16 +72,19 @@
       <div class="d-flex align-items-center gap-1 flex-wrap sim-track-scroll-container">
         <span class="small fw-bold text-muted me-2"><i class="bi bi-compass me-1"></i>Trilha Ativa:</span>
         <a href="opp_emissao.html?tipo=login" class="btn btn-sm btn-outline-primary sim-nav-pill" data-tipo="login">
-          <i class="bi bi-key me-1"></i> 1. Primeiro Acesso (5 passos)
+          <i class="bi bi-key me-1" aria-hidden="true"></i> 1. Primeiro Acesso (<span data-contagem="login">10 passos</span>)
         </a>
         <a href="opp_emissao.html?tipo=pix" class="btn btn-sm btn-outline-primary sim-nav-pill" data-tipo="pix">
-          <i class="bi bi-credit-card-2-front me-1"></i> 2. Pix Agência/Conta (7 passos)
+          <i class="bi bi-credit-card-2-front me-1" aria-hidden="true"></i> 2. Pix Agência/Conta (<span data-contagem="pix">6 passos</span>)
         </a>
         <a href="opp_emissao.html?tipo=boleto" class="btn btn-sm btn-outline-primary sim-nav-pill" data-tipo="boleto">
-          <i class="bi bi-upc-scan me-1"></i> 3. Boleto Bancário (5 passos)
+          <i class="bi bi-upc-scan me-1" aria-hidden="true"></i> 3. Boleto Bancário (<span data-contagem="boleto">5 passos</span>)
+        </a>
+        <a href="opp_emissao.html?tipo=autorizar" class="btn btn-sm btn-outline-success sim-nav-pill" data-tipo="autorizar">
+          <i class="bi bi-check2-circle me-1" aria-hidden="true"></i> 4. Autorizar Pagamento (<span data-contagem="autorizar">18 passos</span>)
         </a>
         <a href="opp_emissao.html?tipo=erros" class="btn btn-sm btn-outline-danger sim-nav-pill" data-tipo="erros">
-          <i class="bi bi-exclamation-triangle me-1"></i> 4. Erros e Exclusão (3 passos)
+          <i class="bi bi-exclamation-triangle me-1" aria-hidden="true"></i> 5. Erros e Exclusão (<span data-contagem="erros">3 passos</span>)
         </a>
       </div>
       <span class="badge bg-secondary-subtle text-dark small d-none d-lg-inline">49 Lâminas Oficiais DTPAR</span>
