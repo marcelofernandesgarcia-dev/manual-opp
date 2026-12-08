@@ -1,0 +1,55 @@
+origem;destino;tipo;status_http;problema;destino_correto_sugerido
+index.html;#conteudo-principal;ancora;OK (id existe);nenhum;-
+index.html (barra topo);https://www.gov.br/transferegov/pt-br;externo;200;nenhum;-
+index.html (rodape);https://www.gov.br/transferegov/pt-br;externo;200;nenhum;-
+index.html;https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css;externo (CDN);200;dependencia critica em CDN de terceiro; README afirma "zero dependencias";hospedar copia local versionada [decisao do responsavel]
+index.html;https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css;externo (CDN);200;idem;idem
+index.html;https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js;externo (CDN);200;idem;idem
+index.html;css/style.css;interno;200;nenhum;-
+index.html;js/app.js;interno;200;nenhum;-
+index.html (card Primeiro Acesso > Praticar Agora);opp_emissao.html?tipo=login;interno;200;nenhum;-
+index.html (card Criar > Pix);opp_emissao.html?tipo=pix;interno;200;nenhum;-
+index.html (card Criar > Boleto);opp_emissao.html?tipo=boleto;interno;200;nenhum;-
+index.html (card Autorizar > Ver Simulacao);opp_emissao.html?tipo=pix;interno;200;aponta para tela parecida: abre a trilha Pix no passo 1 (Incluir), nao nos passos de autorizacao GF/OD anunciados ("Passos 6 e 7");trilha propria de autorizacao GF+OD (laminas 33 a 46) [PENDENTE: aprovacao do escopo]
+index.html (card Resolver > Tratar recusada);opp_emissao.html?tipo=erros;interno;200;nenhum no link; problemas no conteudo da trilha (ver diagnostico);-
+index.html (card Resolver > Excluir ordem "Passo 3");opp_emissao.html?tipo=erros;interno;200;anuncia "Passo 3" mas abre no passo 1; nao ha parametro de passo;abrir direto no passo de exclusao (ex.: parametro de passo) [PENDENTE: aprovacao]
+index.html (cards de intencao);painel #panel-*;ancora/aba JS;n/a;cards role=tab sem nome acessivel e sem ativacao por teclado (Enter/Espaco nao funcionam);ativar por teclado e nomear as abas
+opp_emissao.html;#conteudo-simulador;ancora;OK (id existe);nenhum;-
+opp_emissao.html (barra topo "Menu Principal");index.html;interno;200;nenhum;-
+opp_emissao.html (barra topo);https://www.gov.br/transferegov/pt-br;externo;200;nenhum;-
+opp_emissao.html (breadcrumb "Inicio");index.html;interno;200;nenhum;-
+opp_emissao.html ("Voltar ao Menu");index.html;interno;200;nenhum;-
+opp_emissao.html (seletor "1. Primeiro Acesso");opp_emissao.html?tipo=login;interno;200;nenhum;-
+opp_emissao.html (seletor "2. Pix");opp_emissao.html?tipo=pix;interno;200;nenhum;-
+opp_emissao.html (seletor "3. Boleto");opp_emissao.html?tipo=boleto;interno;200;nenhum;-
+opp_emissao.html (seletor "4. Erros");opp_emissao.html?tipo=erros;interno;200;nenhum;-
+opp_emissao.html (conclusao "Menu de Tarefas");index.html;interno;200;nenhum;-
+opp_emissao.html (rodape);https://www.gov.br/transferegov/pt-br;externo;200;nenhum;-
+opp_emissao.html?tipo=<invalido>;(sem trilha);interno;200;parametro desconhecido exibe "Trilha Concluida" com imagem vazia e titulo da trilha Pix;mensagem de trilha inexistente + volta ao indice
+js/app.js pix passo 1;todas_as_telas/tela_oficial_pag_19.png;imagem;200;nenhum (clique sobre "Incluir");-
+js/app.js pix passo 2;tela_oficial_pag_20.png;imagem;200;nenhum (clique sobre "Pix Agencia e Conta");-
+js/app.js pix passo 3;tela_oficial_pag_21.png;imagem;200;nenhum (clique sobre "Proximo");-
+js/app.js pix passo 4;tela_oficial_pag_22.png;imagem;200;area de clique "Proximo" em area vazia: a lamina 22 nao tem botao Proximo (continua na lamina 23);ajustar o passo para a sequencia 22>23 sem botao inexistente [PENDENTE: aprovacao]
+js/app.js pix passo 5;tela_oficial_pag_23.png;imagem;200;nenhum (clique sobre "Salvar");-
+js/app.js pix passo 6;tela_oficial_pag_37.png;imagem;200;salto de etapa: pula laminas 24 (sucesso), 33 a 36 (perfil GF, menu Autorizar OPP GF, pesquisa, icone olho);inserir laminas 24, 34, 35, 36 antes da 37
+js/app.js pix passo 7;tela_oficial_pag_46.png;imagem;200;salto de etapa: pula 38 (autorizar GF), 39 (sucesso GF), 40 a 45 (todo o fluxo do Ordenador);inserir laminas 38, 39, 41 a 45 antes da 46
+js/app.js boleto passo 1;tela_oficial_pag_27.png;imagem;200;nenhum (clique sobre "Codigo de Barras");-
+js/app.js boleto passo 2;tela_oficial_pag_28.png;imagem;200;nenhum (clique sobre "Proximo");-
+js/app.js boleto passo 3;tela_oficial_pag_29.png;imagem;200;area de clique "Proximo" em area vazia (lamina sem botao); area de conferencia nao cobre Vencimento e Valor citados no texto;reposicionar destaque sobre Valor/Vencimento; avancar sem botao inexistente
+js/app.js boleto passo 4;tela_oficial_pag_30.png;imagem;200;nenhum (clique sobre "Sim");-
+js/app.js boleto passo 5;tela_oficial_pag_31.png;imagem;200;nenhum (clique sobre "Salvar");-
+js/app.js login passo 1;tela_oficial_pag_10.png;imagem;200;area de clique fora do card "Transferegov.br" (cai na barra de servicos);reposicionar sobre o card destacado em amarelo na lamina
+js/app.js login passo 2;tela_oficial_pag_11.png;imagem;200;area de clique cobre so parte do card "Gestao de Parcerias" e invade o card vizinho;reposicionar sobre o card
+js/app.js login passo 3;tela_oficial_pag_12.png;imagem;200;area de clique em area vazia; botao "Entrar com gov.br" fica no canto superior direito;reposicionar sobre o botao
+js/app.js login (entre 3 e 4);tela_oficial_pag_13 e 14;imagem;200;salto de etapa: CPF (13) e senha (14) nao aparecem;inserir laminas 13 e 14 [PENDENTE: aprovacao]
+js/app.js login passo 4;tela_oficial_pag_16.png;imagem;200;area de clique acima do icone de tres barras; 3 cliques da lamina resumidos em 1;reposicionar; avaliar dividir em 3 cliques
+js/app.js login passo 5;tela_oficial_pag_17.png;imagem;200;area de conferencia e area de clique fora dos campos (codigo fica no alto a esquerda; Pesquisar no canto inferior direito);reposicionar
+js/app.js login (apos passo 5);tela_oficial_pag_18.png;imagem;200;beco: trilha termina na pesquisa; lamina 18 (icone olho para abrir a parceria) nao entra;inserir lamina 18
+js/app.js erros passo 1;tela_oficial_pag_09.png;imagem;200;destaque e area de clique sobre texto/area vazia; nao ha botao na lamina;usar avancar explicito fora da imagem
+js/app.js erros passo 2;tela_oficial_pag_37.png;imagem;200;imagem nao corresponde ao texto: lamina 37 e a selecao para autorizacao do GF; o texto manda clicar no lapis para abrir a ordem;usar lamina 25 (lista com icone de lixeira) ou remover o passo [PENDENTE: aprovacao]
+js/app.js erros passo 3;tela_oficial_pag_25.png;imagem;200;texto manda clicar em botao "Excluir" no rodape; a lamina mostra icone de lixeira na coluna Acoes; area de clique em area vazia;texto e clique sobre a lixeira da coluna Acoes
+Pages (publico);MATERIAL DE APOIO/imagens/telas_nativas/*.png;download (imagem);200;LGPD: capturas originais com CPF, nome, CNPJ e conta bancaria expostas publicamente;remover da publicacao e do historico [decisao do responsavel]
+Pages (publico);MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_38.png e _45.png;download (imagem);200;LGPD: CPF e nome completo de servidor(a) visiveis;tarjar os dados [decisao do responsavel]
+Pages (publico);MATERIAL DE APOIO/imagens/telas/passo10_autorizar_gf.png e passo13_autorizar_od.png;download (imagem);200;LGPD: mesmo CPF e nome; pasta nao usada pelo site atual;remover ou tarjar
+Pages (publico);MATERIAL DE APOIO/slides/*.pptx e *.pdf;download;200;provavel exposicao dos mesmos dados (as capturas nativas foram extraidas do pptx) [PENDENTE: conferir o PDF];retirar da publicacao
+Pages (publico);VERSAO_1.0_BASELINE/index.html e opp_emissao.html;interno;200;versao antiga continua publica e navegavel, com conteudo divergente da atual;retirar da publicacao ou indicar como arquivo historico [decisao do responsavel]
