@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Assistente de dúvidas sobre a Ordem de Pagamento da Parceria (OPP) no Transferegov.br, com respostas tiradas do manual.">
+  <title>Assistente OPP | Mentor OPP - DTPAR</title>
+
+  <!-- Bootstrap 5 CSS via CDN (mesma versão das demais páginas) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/ia.css?v=2.2">
+</head>
+<body>
+
+  <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+
+  <div class="gov-topbar py-1 px-3 d-flex justify-content-between align-items-center">
+    <div>
+      <span class="fw-bold me-2">BRASIL</span>
+      <span class="text-white-50">| Ministério da Gestão e da Inovação em Serviços Públicos</span>
+    </div>
+    <div class="d-flex gap-3">
+      <a href="../../index.html"><i class="bi bi-grid-3x3-gap-fill me-1" aria-hidden="true"></i>Menu Principal</a>
+      <a href="https://www.gov.br/transferegov/pt-br" target="_blank" rel="noopener noreferrer" class="badge bg-warning text-dark text-decoration-none">
+        <i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>Portal Transferegov.br
+      </a>
+    </div>
+  </div>
+
+  <header class="portal-header py-3 px-3">
+    <div class="container">
+      <nav aria-label="Navegação rápida" class="mb-1">
+        <ol class="breadcrumb mb-0 small text-white-50">
+          <li class="breadcrumb-item"><a href="../../index.html" class="text-white text-decoration-none">Início</a></li>
+          <li class="breadcrumb-item active text-white fw-bold" aria-current="page">Assistente OPP</li>
+        </ol>
+      </nav>
+      <h1 class="h3 fw-bold mb-1 text-white">Assistente OPP</h1>
+      <p class="mb-0 text-white-50">Tire dúvidas rápidas sobre a Ordem de Pagamento da Parceria. Cada resposta indica a lâmina do manual e abre a tela correspondente.</p>
+    </div>
+  </header>
+
+  <main id="conteudo-principal" class="container py-4">
+    <div class="row g-4">
+      <section class="col-lg-8" aria-labelledby="tituloConversa">
+        <div class="card content-card">
+          <div class="card-body">
+            <h2 id="tituloConversa" class="h5 fw-bold text-primary mb-3">Conversa</h2>
+            <div data-ia-chat data-raiz="../../">
+              <p class="text-muted small mb-0">Carregando o assistente...</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="col-lg-4" aria-labelledby="tituloComoFunciona">
+        <div class="action-question-box">
+          <div class="action-question-header">
+            <i class="bi bi-info-circle text-primary" aria-hidden="true"></i>
+            <h2 id="tituloComoFunciona" class="h6 fw-bold mb-0">Como funciona</h2>
+          </div>
+          <div class="action-question-body small">
+            <ul class="ps-3 mb-3">
+              <li class="mb-1">As respostas vêm somente do <strong>tutorial oficial da OPP</strong> (DTPAR).</li>
+              <li class="mb-1">Quando o manual não trata do assunto, o assistente informa e indica o atendimento do Transferegov.br.</li>
+              <li class="mb-1">A conversa não é gravada: some ao fechar ou recarregar a página.</li>
+              <li>Não escreva CPF, CNPJ, nomes, e-mails ou telefones.</li>
+            </ul>
+            <a href="../analise/" class="btn btn-outline-primary btn-sm fw-semibold">
+              <i class="bi bi-clipboard-data me-1" aria-hidden="true"></i> Fazer análise detalhada da pergunta
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="portal-footer py-4 mt-auto">
+    <div class="container text-center text-md-start">
+      <p class="fw-bold mb-1">Diretoria de Transferências e Parcerias da União (DTPAR)</p>
+      <p class="mb-0 small text-white-50">Ministério da Gestão e da Inovação em Serviços Públicos (MGI) • Fonte das respostas: Tutorial OPP - Módulo Gestão de Parcerias (DTPAR)</p>
+    </div>
+  </footer>
+
+  <script src="../../ia/base-conhecimento.js?v=2.2"></script>
+  <script src="../../js/ia/motor.js?v=2.2"></script>
+  <script src="../../js/ia/chat.js?v=2.2"></script>
+</body>
+</html>

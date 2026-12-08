@@ -1,0 +1,187 @@
+/* ==========================================================================
+   PORTAL OPP - ESTILOS DO ASSISTENTE E DA ANÁLISE (Fase 2a)
+   Usa as variáveis de css/style.css (paleta gov.br do portal).
+   ========================================================================== */
+
+/* --- Aviso de modo demonstração ----------------------------------------- */
+.ia-aviso {
+  background: #fff8db;
+  border-left: 4px solid var(--dtpar-warning, #ffcd07);
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  color: #3d3200;
+}
+
+/* --- Chat -------------------------------------------------------------- */
+.ia-chat-log {
+  max-height: 22rem;
+  min-height: 6rem;
+  overflow-y: auto;
+  border: 1px solid var(--dtpar-border, #dee2e6);
+  border-radius: 6px;
+  padding: 0.75rem;
+  background: #fff;
+  margin-bottom: 0.75rem;
+}
+.ia-chat-log:empty::before {
+  content: "Escolha uma pergunta frequente ou escreva a sua.";
+  color: var(--dtpar-text-muted, #555c63);
+  font-size: 0.875rem;
+}
+.ia-chat-log:focus-visible,
+.ia-widget-botao:focus-visible,
+.ia-chat :focus-visible,
+.ia-analise :focus-visible {
+  outline: 3px solid var(--dtpar-warning, #ffcd07);
+  outline-offset: 2px;
+}
+.ia-msg {
+  max-width: 92%;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+  font-size: 0.925rem;
+}
+.ia-msg-usuario {
+  margin-left: auto;
+  background: var(--dtpar-primary, #0c326f);
+  color: #fff;
+}
+.ia-msg-assistente {
+  background: #eef3fb;
+  border: 1px solid #c9d8f0;
+}
+.ia-msg-nao-localizado {
+  background: #fff4f2;
+  border-color: #f0c7c2;
+}
+.ia-msg-rotulo {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--dtpar-text-muted, #555c63);
+  margin-bottom: 0.25rem;
+}
+.ia-erro {
+  color: var(--dtpar-danger, #c5221f);
+  font-weight: 600;
+  min-height: 1.25rem;
+}
+.ia-sugestao {
+  white-space: normal;
+  text-align: left;
+}
+
+/* --- Botão flutuante e painel ----------------------------------------- */
+.ia-widget-botao {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 1050;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.6rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--dtpar-primary, #0c326f);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 4px 16px rgba(7, 29, 65, 0.35);
+}
+.ia-widget-botao:hover {
+  background: var(--dtpar-secondary, #1351b4);
+}
+.ia-widget-painel {
+  position: fixed;
+  right: 1rem;
+  bottom: 4.75rem;
+  z-index: 1050;
+  width: min(26rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 6rem);
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--dtpar-border, #dee2e6);
+  border-radius: 10px;
+  box-shadow: 0 8px 32px rgba(7, 29, 65, 0.3);
+}
+.ia-widget-painel[hidden] {
+  display: none;
+}
+.ia-widget-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 0.9rem;
+  background: var(--dtpar-primary-dark, #071d41);
+  color: #fff;
+  border-radius: 10px 10px 0 0;
+}
+.ia-widget-corpo {
+  padding: 0.75rem 0.9rem;
+  overflow-y: auto;
+}
+.ia-widget-corpo .ia-chat-log {
+  max-height: 14rem;
+}
+.ia-widget-rodape {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.9rem;
+  border-top: 1px solid var(--dtpar-border, #dee2e6);
+}
+@media (max-width: 575.98px) {
+  .ia-widget-botao span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .ia-widget-botao {
+    width: 52px;
+    height: 52px;
+    justify-content: center;
+    padding: 0;
+    font-size: 1.3rem;
+  }
+}
+
+/* --- Análise estruturada ------------------------------------------------ */
+.ia-bloco {
+  border-left: 4px solid var(--dtpar-secondary, #1351b4);
+  background: #fff;
+  border-radius: 4px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.75rem;
+}
+.ia-bloco h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--dtpar-primary, #0c326f);
+}
+.ia-bloco-nao-localizado {
+  border-left-color: var(--dtpar-danger, #c5221f);
+}
+.ia-confianca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  border: 1px solid currentColor;
+}
+.ia-confianca-alta { color: #0f5d16; background: #e6f4e8; }
+.ia-confianca-media { color: #6b4e00; background: #fff4cc; }
+.ia-confianca-nao_localizado { color: #8b1a17; background: #fdecea; }
+.ia-citacao {
+  border-left: 3px solid var(--dtpar-border, #dee2e6);
+  padding-left: 0.6rem;
+  margin: 0.25rem 0 0.4rem;
+  font-style: italic;
+}
