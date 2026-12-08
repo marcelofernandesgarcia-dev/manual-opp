@@ -29,7 +29,13 @@ MANUAL OPP/
 │   └── style.css           # Estilos complementares, acessibilidade (WCAG) e hotspots
 │
 ├── js/
-│   └── app.js              # JavaScript ES6+ puro (busca e simulador de 5 passos)
+│   ├── trilhas.js          # Dados das 5 trilhas (lâmina, texto, áreas de clique)
+│   └── app.js              # JavaScript ES6+ puro (índice, busca e motor do simulador)
+│
+├── tests/
+│   └── trilhas.test.mjs    # Conferência automática dos dados das trilhas
+│
+├── docs/                   # Diagnóstico da Fase 0 e matriz de links
 │
 └── MATERIAL DE APOIO/      # Repositório de mídias e documentos instrucionais
     ├── videos/             # Vídeos instrucionais (MP4 ou WebM)
@@ -66,23 +72,19 @@ Copie o vídeo para `MATERIAL DE APOIO/videos/tutorial_opp.mp4` e atualize a tag
 </video>
 ```
 
-### 2. Inserir Telas da Simulação (`js/app.js` - Seção 3)
-Salve as capturas de tela do sistema real em `MATERIAL DE APOIO/imagens/telas/` (ex: `passo1.png`, `passo2.png`) e substitua a chamada `createOfficialMockScreen` no array `simulationSteps`:
+### 2. Editar os passos das trilhas (`js/trilhas.js`)
+Cada trilha (`login`, `pix`, `boleto`, `autorizar`, `erros`) é uma lista de passos. Cada passo usa uma lâmina de `MATERIAL DE APOIO/imagens/todas_as_telas/` e áreas em % da lâmina. O número "Passo N de M" e as contagens do índice são calculados a partir desta lista.
 ```javascript
 {
-  id: 1,
-  phase: 'Fase 1: Inclusão',
-  instruction: 'Clique no menu superior [☰ Três Barras] > Gestão Financeira > OPP.',
-  screenImage: 'MATERIAL DE APOIO/imagens/telas/passo1.png',
-  hotspot: {
-    top: '18%',
-    left: '2%',
-    width: '18%',
-    height: '9%',
-    hint: 'Clique: Menu [Gestão Financeira > OPP]'
-  }
+  titulo: "Iniciar Pagamento",
+  imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_19.png",
+  alt: "Descrição da lâmina para leitor de tela",
+  observar: { texto: "...", area: { top: 50, left: 20, width: 40, height: 10, dica: "..." } }, // opcional
+  agir: { texto: "...", area: { top: 45.2, left: 87.2, width: 5.8, height: 7.5, dica: "Clique em: Incluir" } }
+  // ou, quando a lâmina não tem botão a clicar: continuar: { texto: "..." }
 }
 ```
+Endereços úteis: `opp_emissao.html?tipo=autorizar` abre uma trilha; `&passo=N` abre direto no passo N.
 
 ---
 
@@ -92,3 +94,10 @@ O portal não requer Node.js, PHP nem banco de dados. Dê duplo clique em `index
 python -m http.server 8000
 ```
 E acesse `http://localhost:8000`.
+
+## ✅ Como Rodar os Testes
+Com Node.js 18 ou superior, na raiz do projeto (sem instalar dependências):
+```bash
+node --test
+```
+O teste confere, em cada passo, se a lâmina existe, se as áreas cabem na lâmina, se há uma única forma de avançar e se as contagens de passos do HTML batem com `js/trilhas.js`.
