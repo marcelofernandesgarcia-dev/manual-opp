@@ -59,6 +59,19 @@ window.TRILHAS_OPP = {
         }
       },
       {
+        titulo: "Informar a senha",
+        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_14.png",
+        alt: "Tela \"Digite sua senha\" do gov.br, com o campo \"Senha\" e os botões \"Cancelar\" e \"Entrar\".",
+        observar: {
+          texto: "<strong>1. Observe:</strong> no campo <strong>Senha</strong>, a pessoa digita a senha da conta gov.br.",
+          area: { top: 47.8, left: 63.3, width: 28, height: 6.4, dica: "Campo Senha" }
+        },
+        agir: {
+          texto: "<strong>2. Entrar:</strong> clique no botão azul <strong>\"Entrar\"</strong>.",
+          area: { top: 62.9, left: 77.8, width: 12.1, height: 6.9, dica: "Clique em: Entrar" }
+        }
+      },
+      {
         titulo: "Menu Gestão Financeira > OPP",
         imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_16.png",
         agir: {
