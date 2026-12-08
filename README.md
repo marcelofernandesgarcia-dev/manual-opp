@@ -32,15 +32,14 @@ MANUAL OPP/
 │   └── app.js              # JavaScript ES6+ puro (busca e simulador de 5 passos)
 │
 └── MATERIAL DE APOIO/      # Repositório de mídias e documentos instrucionais
-    ├── 2. Tutorial - OPP_Ordem de Pagamento da Parceria_Módulo Gestão de Parcerias (3).pdf
-    ├── Implantação em massa da OPP - Reunião Elo União, Estadual e Municipal - Versão 2.pdf
     ├── videos/             # Vídeos instrucionais (MP4 ou WebM)
-    ├── slides/             # Apresentações em PDF/PPTX
     ├── imagens/
-    │   ├── telas/          # Capturas de tela reais do sistema para a simulação
+    │   ├── todas_as_telas/ # 49 lâminas oficiais usadas pelo simulador
     │   └── fluxos/         # Infográficos e diagramas de fluxo em alta resolução
     └── audios/             # Narrações e podcasts explicativos
 ```
+
+> **Material-fonte fora do repositório (LGPD):** os PDFs e o PPTX do tutorial, as capturas originais (`imagens/telas_nativas/`) e as imagens da v1.0 (`imagens/telas/`) contêm dados pessoais e ficam apenas na cópia local do responsável (ver `.gitignore`).
 
 ---
 

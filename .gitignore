@@ -1,3 +1,10 @@
 # Ignore arquivos pesados ou temporarios se necessario
 *.zip
 .system_generated/
+
+# LGPD: material-fonte com dados pessoais (mantido apenas localmente)
+MATERIAL DE APOIO/imagens/telas_nativas/
+MATERIAL DE APOIO/imagens/telas/
+MATERIAL DE APOIO/slides/
+MATERIAL DE APOIO/*.pdf
+VERSAO_1.0_BASELINE/MATERIAL DE APOIO/*.pdf
