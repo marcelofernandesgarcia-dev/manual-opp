@@ -96,27 +96,41 @@ function initTableSearch() {
 
   const noResultsAlert = document.getElementById('noResultsAlert');
 
+  // Com termo de busca, mostra todos os painéis que têm tarefa encontrada
+  // (não só o da aba ativa). Sem termo, volta a mostrar o painel da aba ativa.
   searchInput.addEventListener('input', (event) => {
     const query = event.target.value.trim().toLowerCase();
-    const taskRows = document.querySelectorAll('.task-row');
+    const panels = document.querySelectorAll('.intention-panel');
     let visibleCount = 0;
 
-    taskRows.forEach((row) => {
-      const taskTitle = row.querySelector('.task-title')?.textContent.toLowerCase() || '';
-      const taskCode = row.querySelector('.task-code')?.textContent.toLowerCase() || '';
-      const taskTags = row.querySelector('.task-tags')?.textContent.toLowerCase() || '';
-      const combinedText = `${taskTitle} ${taskCode} ${taskTags}`;
+    panels.forEach((panel) => {
+      let visiveisNoPainel = 0;
+      panel.querySelectorAll('.task-row').forEach((row) => {
+        const taskTitle = row.querySelector('.task-title')?.textContent.toLowerCase() || '';
+        const taskCode = row.querySelector('.task-code')?.textContent.toLowerCase() || '';
+        const taskTags = row.querySelector('.task-tags')?.textContent.toLowerCase() || '';
+        const combinedText = `${taskTitle} ${taskCode} ${taskTags}`;
+        const encontrada = combinedText.includes(query);
+        row.style.display = encontrada ? '' : 'none';
+        if (encontrada) visiveisNoPainel++;
+      });
+      visibleCount += visiveisNoPainel;
 
-      if (combinedText.includes(query)) {
-        row.style.display = '';
-        visibleCount++;
-      } else {
-        row.style.display = 'none';
+      if (query) {
+        panel.classList.toggle('d-none', visiveisNoPainel === 0);
       }
     });
 
+    if (!query) {
+      const activeCard = document.querySelector('.triage-card.active');
+      const activePanelId = activeCard ? `panel-${activeCard.getAttribute('data-intention')}` : null;
+      panels.forEach((panel) => {
+        panel.classList.toggle('d-none', activePanelId !== null && panel.id !== activePanelId);
+      });
+    }
+
     if (noResultsAlert) {
-      noResultsAlert.classList.toggle('d-none', visibleCount > 0);
+      noResultsAlert.classList.toggle('d-none', !query || visibleCount > 0);
     }
   });
 }
