@@ -194,6 +194,7 @@ window.TRILHAS_OPP = {
   },
   boleto: {
     titulo: "Criar Ordem de Pagamento (Boleto / Código de Barras)",
+    proxima: "autorizar",
     passos: [
       {
         titulo: "Selecionar Modalidade",
@@ -243,9 +244,14 @@ window.TRILHAS_OPP = {
       {
         titulo: "Anexo e Gravação",
         imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_31.png",
+        alt: "Continuação da etapa 3: campo \"Descrição da operação\", área \"Anexos\" e o botão azul \"Salvar\" no canto inferior direito.",
+        observar: {
+          texto: "<strong>1. Descrição e anexo:</strong> descreva a operação e anexe o documento, como Nota Fiscal ou Contrato.",
+          area: { top: 24.9, left: 19.2, width: 61.6, height: 40.9, dica: "Descrição e Anexos" }
+        },
         agir: {
-          texto: "Revise o anexo da fatura/documento e clique no botão azul <strong>\"Salvar\"</strong> para registrar a ordem.",
-          area: { top: 78.8, left: 73.5, width: 7.4, height: 4.8, dica: "Clique: Salvar Ordem" }
+          texto: "<strong>2. Gravar:</strong> clique no botão azul <strong>\"Salvar\"</strong> para registrar a ordem.",
+          area: { top: 76.1, left: 73.8, width: 7, height: 9.2, dica: "Clique: Salvar Ordem" }
         }
       }
     ]
