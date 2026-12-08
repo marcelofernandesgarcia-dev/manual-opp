@@ -69,3 +69,16 @@ for (const [chave, trilha] of Object.entries(trilhas)) {
     });
   });
 }
+
+// O HTML traz a contagem de passos como texto inicial (sem JavaScript);
+// ela precisa bater com o número real de passos de cada trilha.
+for (const pagina of ['index.html', 'opp_emissao.html']) {
+  test(`${pagina}: contagem de passos igual à das trilhas`, () => {
+    const html = readFileSync(join(raiz, pagina), 'utf8');
+    for (const m of html.matchAll(/data-contagem="(\w+)">(\d+) passos?</g)) {
+      const trilha = trilhas[m[1]];
+      assert.ok(trilha, `${pagina}: trilha "${m[1]}" não existe`);
+      assert.equal(Number(m[2]), trilha.passos.length, `${pagina}: contagem de "${m[1]}"`);
+    }
+  });
+}

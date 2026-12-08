@@ -15,8 +15,25 @@
 document.addEventListener('DOMContentLoaded', () => {
   initTriageSystem();
   initTableSearch();
+  initContagemPassos();
   initSimulator();
 });
+
+/**
+ * Número de passos exibido no índice e no seletor de trilhas, lido de
+ * js/trilhas.js para não divergir da simulação. O HTML traz o mesmo número
+ * como texto inicial, para quem navega sem JavaScript.
+ */
+function initContagemPassos() {
+  const trilhas = window.TRILHAS_OPP || {};
+  document.querySelectorAll('[data-contagem]').forEach((el) => {
+    const trilha = trilhas[el.getAttribute('data-contagem')];
+    if (trilha) {
+      const total = trilha.passos.length;
+      el.textContent = `${total} ${total === 1 ? 'passo' : 'passos'}`;
+    }
+  });
+}
 
 /**
  * --------------------------------------------------------------------------
