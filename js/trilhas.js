@@ -46,6 +46,19 @@ window.TRILHAS_OPP = {
         }
       },
       {
+        titulo: "Informar o CPF",
+        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_13.png",
+        alt: "Tela de identificação do gov.br. À direita, o campo \"CPF\" e, abaixo dele, o botão azul \"Continuar\".",
+        observar: {
+          texto: "<strong>1. Observe:</strong> no campo <strong>CPF</strong>, a pessoa informa o próprio CPF.",
+          area: { top: 35.4, left: 64.5, width: 21.1, height: 7.3, dica: "Campo CPF" }
+        },
+        agir: {
+          texto: "<strong>2. Avançar:</strong> clique no botão azul <strong>\"Continuar\"</strong>.",
+          area: { top: 44.4, left: 76.6, width: 8.8, height: 5, dica: "Clique em: Continuar" }
+        }
+      },
+      {
         titulo: "Menu Gestão Financeira > OPP",
         imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_16.png",
         agir: {
