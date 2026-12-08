@@ -1,0 +1,242 @@
+/**
+ * ==========================================================================
+ * PORTAL OPP (DTPAR / TRANSFEREGOV.BR) - DADOS DAS TRILHAS DO SIMULADOR
+ *
+ * Cada passo usa uma lâmina oficial (imagem 2000x1125 px). As áreas são
+ * dadas em % da lâmina (top, left, width, height):
+ *   observar  - área de conferência mostrada primeiro (opcional);
+ *   agir      - área clicável sobre o botão da lâmina, que avança o passo;
+ *   continuar - avanço por botão fora da imagem, quando a lâmina não tem
+ *               botão a clicar.
+ * O texto "Passo N de M" é calculado pelo motor (js/app.js).
+ * Conferência automática: node --test tests/
+ * ==========================================================================
+ */
+
+window.TRILHAS_OPP = {
+  login: {
+    titulo: "Primeiro Acesso: Login Gov.br e Localizar Parceria",
+    passos: [
+      {
+        titulo: "Portal Transferegov",
+        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_10.png",
+        agir: {
+          texto: "No portal Transferegov.br, clique no card <strong>\"Transferegov.br\"</strong> para entrar no ambiente operacional.",
+          area: { top: 42, left: 13, width: 24, height: 18, dica: "Clique no card: Transferegov.br" }
+        }
+      },
+      {
+        titulo: "Módulo Gestão de Parcerias",
+        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_11.png",
+        agir: {
+          texto: "Selecione o módulo <strong>\"GESTÃO DE PARCERIAS\"</strong> para acessar os convênios e transferências.",
+          area: { top: 38, left: 42, width: 16, height: 24, dica: "Clique: Gestão de Parcerias" }
+        }
+      },
+      {
+        titulo: "Autenticação Gov.br Ouro",
+        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_12.png",
+        agir: {
+          texto: "Clique no botão azul <strong>\"Entrar com gov.br\"</strong> (necessário possuir nível OURO).",
+          area: { top: 52, left: 41, width: 18, height: 8, dica: "Clique: Entrar com gov.br" }
+        }
+      },
+      {
+        titulo: "Menu Gestão Financeira > OPP",
+        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_16.png",
+        agir: {
+          texto: "Clique no menu superior esquerdo <strong>[☰ Três Barras]</strong> &gt; <strong>Gestão Financeira</strong> &gt; <strong>OPP</strong>.",
+          area: { top: 18, left: 2, width: 18, height: 9, dica: "Clique: Gestão Financeira > OPP" }
+        }
+      },
+      {
+        titulo: "Pesquisar Parceria",
+        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_17.png",
+        observar: {
+          texto: "<strong>1. Código da Parceria:</strong> Digite o número do convênio ou contrato de repasse no campo de pesquisa.",
+          area: { top: 48, left: 14, width: 32, height: 8, dica: "Campo Código da Parceria" }
+        },
+        agir: {
+          texto: "<strong>2. Buscar:</strong> Clique no botão azul <strong>\"Pesquisar\"</strong> para abrir a parceria.",
+          area: { top: 48.5, left: 48, width: 8, height: 5, dica: "Clique: Pesquisar" }
+        }
+      }
+    ]
+  },
+  pix: {
+    titulo: "Criar Ordem de Pagamento (Pix Agência e Conta)",
+    passos: [
+      {
+        titulo: "Iniciar Pagamento",
+        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_19.png",
+        agir: {
+          texto: "Na lista de ordens da parceria, clique no botão azul <strong>\"Incluir\"</strong> no canto direito superior.",
+          area: { top: 46.5, left: 87.5, width: 5.5, height: 4.8, dica: "Clique em: Incluir" }
+        }
+      },
+      {
+        titulo: "Escolher Modalidade",
+        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_20.png",
+        agir: {
+          texto: "Selecione a modalidade de pagamento: clique no botão <strong>\"Pix Agência e Conta\"</strong>.",
+          area: { top: 65.2, left: 51, width: 13.2, height: 7.8, dica: "Clique: Pix Agência e Conta" }
+        }
+      },
+      {
+        titulo: "Dados do Favorecido",
+        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_21.png",
+        observar: {
+          texto: "<strong>1. Observe os dados bancários:</strong> Verifique se o Banco, Agência, Conta e CPF/CNPJ do credor estão corretos.",
+          area: { top: 51, left: 22, width: 56, height: 35, dica: "Campos preenchidos do Favorecido" }
+        },
+        agir: {
+          texto: "<strong>2. Tudo conferido?</strong> Clique no botão azul <strong>\"Próximo\"</strong> para continuar.",
+          area: { top: 87.4, left: 71.5, width: 6.2, height: 4.5, dica: "Clique em: Próximo" }
+        }
+      },
+      {
+        titulo: "Valor e Meta da Parceria",
+        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_22.png",
+        observar: {
+          texto: "<strong>1. Dados Financeiros:</strong> Confira o Valor em Reais (R$) e a descrição correlacionada à Meta da Parceria.",
+          area: { top: 61, left: 22, width: 56, height: 25, dica: "Campos de Valor (R$) e Meta" }
+        },
+        agir: {
+          texto: "<strong>2. Avançar:</strong> Clique no botão azul <strong>\"Próximo\"</strong> para anexar a Nota Fiscal.",
+          area: { top: 87.4, left: 71.5, width: 6.2, height: 4.5, dica: "Clique em: Próximo" }
+        }
+      },
+      {
+        titulo: "Anexar Documento e Salvar",
+        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_23.png",
+        observar: {
+          texto: "<strong>1. Comprovação Obrigatória:</strong> Veja a área onde o arquivo da Nota Fiscal Eletrônica foi anexado.",
+          area: { top: 34, left: 8, width: 79, height: 21, dica: "Área de Anexo do Documento Hábil" }
+        },
+        agir: {
+          texto: "<strong>2. Gravar:</strong> Clique no botão azul <strong>\"Salvar\"</strong> para registrar a ordem de pagamento.",
+          area: { top: 73.2, left: 79.2, width: 7.2, height: 5.2, dica: "Clique em: Salvar" }
+        }
+      },
+      {
+        titulo: "Seleção pelo Gestor Financeiro",
+        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_37.png",
+        observar: {
+          texto: "<strong>1. Localizar Ordem:</strong> Como Gestor Financeiro (GF), localize a ordem com status <em>\"Incluída\"</em> na listagem.",
+          area: { top: 28, left: 2, width: 85, height: 7, dica: "Ordem listada com status [Incluída]" }
+        },
+        agir: {
+          texto: "<strong>2. Selecionar:</strong> Marque a caixa de seleção e clique em <strong>\"✔ Avançar\"</strong>.",
+          area: { top: 77.5, left: 86.8, width: 7, height: 4.8, dica: "Clique: ✔ Avançar (GF)" }
+        }
+      },
+      {
+        titulo: "Obter Código do Lote para o Banco",
+        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_46.png",
+        observar: {
+          texto: "<strong>1. Código do Lote Gerado:</strong> O Transferegov gerou o Lote <strong>202500000539_4</strong>. Guarde esse número para o banco.",
+          area: { top: 52, left: 34, width: 32, height: 8, dica: "Código do Lote: 202500000539_4" }
+        },
+        agir: {
+          texto: "<strong>2. Concluir:</strong> Copie o código abaixo e clique em <strong>\"✕ Fechar\"</strong> para finalizar no sistema.",
+          area: { top: 61.5, left: 60.5, width: 5.8, height: 3.5, dica: "Clique: ✕ Fechar" }
+        },
+        codigoLote: "202500000539_4"
+      }
+    ]
+  },
+  boleto: {
+    titulo: "Criar Ordem de Pagamento (Boleto / Código de Barras)",
+    passos: [
+      {
+        titulo: "Selecionar Modalidade",
+        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_27.png",
+        agir: {
+          texto: "Na tela de escolha de tipo, clique no botão <strong>\"Código de Barras\"</strong>.",
+          area: { top: 81.2, left: 21.2, width: 12.8, height: 7.8, dica: "Clique: Código de Barras" }
+        }
+      },
+      {
+        titulo: "Informar Código de Barras",
+        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_28.png",
+        observar: {
+          texto: "<strong>1. Linha Digitável:</strong> O operador insere os 47 dígitos numéricos do boleto bancário.",
+          area: { top: 63, left: 14.5, width: 34, height: 9, dica: "Linha digitável preenchida" }
+        },
+        agir: {
+          texto: "<strong>2. Validar:</strong> Clique no botão azul <strong>\"Próximo\"</strong> para buscar os dados bancários.",
+          area: { top: 73.2, left: 73.8, width: 7.4, height: 4.8, dica: "Clique: Próximo" }
+        }
+      },
+      {
+        titulo: "Conferir Cedente e Vencimento",
+        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_29.png",
+        observar: {
+          texto: "<strong>1. Dados do Banco:</strong> Confira o Favorecido, a data de Vencimento e o Valor automático do boleto.",
+          area: { top: 46, left: 14, width: 68, height: 24, dica: "Conferência de Cedente e Valor" }
+        },
+        agir: {
+          texto: "<strong>2. Confirmar:</strong> Se as informações estiverem corretas, clique em <strong>\"Próximo\"</strong>.",
+          area: { top: 78.5, left: 73.8, width: 7.4, height: 4.8, dica: "Clique: Próximo" }
+        }
+      },
+      {
+        titulo: "Regra de Vencimento e Juros",
+        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_30.png",
+        observar: {
+          texto: "<strong>1. Regra Crítica:</strong> Caso pague em atraso, a instituição bancária pode cobrar encargos legais.",
+          area: { top: 45, left: 9.5, width: 42, height: 9, dica: "Regra de pagamento com acréscimo" }
+        },
+        agir: {
+          texto: "<strong>2. Marcar Aceite:</strong> Selecione a opção <strong>\"Sim\"</strong> para permitir liquidação com acréscimo.",
+          area: { top: 50.2, left: 10.2, width: 5, height: 3.5, dica: "Marcar: Sim" }
+        }
+      },
+      {
+        titulo: "Anexo e Gravação",
+        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_31.png",
+        agir: {
+          texto: "Revise o anexo da fatura/documento e clique no botão azul <strong>\"Salvar\"</strong> para registrar a ordem.",
+          area: { top: 78.8, left: 73.5, width: 7.4, height: 4.8, dica: "Clique: Salvar Ordem" }
+        }
+      }
+    ]
+  },
+  erros: {
+    titulo: "Tratamento de Erros: Ordem Recusada por Tempo & Exclusão",
+    passos: [
+      {
+        titulo: "Identificar a Recusa no Banco",
+        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_09.png",
+        observar: {
+          texto: "<strong>1. Erro Crítico (Slide 09):</strong> Se o Ordenador não autorizar no banco até as 20h, o status vira <em>\"Recusada Banco // Motivo: expirada por tempo\"</em>.",
+          area: { top: 42, left: 12, width: 76, height: 18, dica: "Aviso oficial: Expirada por tempo no Banco" }
+        },
+        agir: {
+          texto: "<strong>2. O que fazer?</strong> O dinheiro continua seguro na conta. Clique em <strong>\"Avançar\"</strong> para ver como resolver.",
+          area: { top: 74, left: 70, width: 14, height: 7, dica: "Clique: Como Resolver" }
+        }
+      },
+      {
+        titulo: "Localizar Ordem com Erro",
+        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_37.png",
+        observar: {
+          texto: "<strong>1. Identificar na Lista:</strong> Uma ordem com erro de dados só pode ser excluída enquanto estiver na situação <em>\"INCLUÍDA\"</em>.",
+          area: { top: 28, left: 2, width: 85, height: 7, dica: "Ordem com situação: [INCLUÍDA]" }
+        },
+        agir: {
+          texto: "<strong>2. Acessar Detalhes:</strong> Clique no ícone de lápis da coluna \"Ações\" para abrir a ordem.",
+          area: { top: 30.2, left: 89.5, width: 2, height: 3.2, dica: "Clique: Ações" }
+        }
+      },
+      {
+        titulo: "Excluir a Ordem",
+        imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_25.png",
+        agir: {
+          texto: "No rodapé da ordem incorreta, clique no botão <strong>\"Excluir\"</strong> para cancelar a operação e liberar a emissão de uma nova.",
+          area: { top: 78.5, left: 64.5, width: 8.2, height: 4.8, dica: "Clique: Excluir" }
+        }
+      }
+    ]
+  }
+};
