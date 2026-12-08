@@ -30,9 +30,10 @@ window.TRILHAS_OPP = {
       {
         titulo: "Módulo Gestão de Parcerias",
         imagem: "MATERIAL DE APOIO/imagens/todas_as_telas/tela_oficial_pag_11.png",
+        alt: "Tela \"Bem-vindo ao Transferegov.br\" com os módulos do sistema. O módulo \"Gestão de Parcerias\" fica na primeira linha, ao centro.",
         agir: {
           texto: "Selecione o módulo <strong>\"GESTÃO DE PARCERIAS\"</strong> para acessar os convênios e transferências.",
-          area: { top: 38, left: 42, width: 16, height: 24, dica: "Clique: Gestão de Parcerias" }
+          area: { top: 35.9, left: 34.6, width: 26.8, height: 19.6, dica: "Clique: Gestão de Parcerias" }
         }
       },
       {
